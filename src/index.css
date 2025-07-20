@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html, 
+  body, 
+  #root {
+    height: 100%;
+    min-height: 100vh;
+    width: 100%;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-tech-dark text-white font-space;
+    margin: 0;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  #about {
+    width: 100%;
+    background: #0A0F1A;
+  }
+  
+  #projects {
+    width: 100%;
+    background: #0B1221;
+  }
+  
+  #services {
+    width: 100%;
+    background: #0C1424;
+  }
+  
+  #contact {
+    width: 100%;
+    background: #0D1322;
+  }
+}
+
+@layer utilities {
+  .text-shadow-glow {
+    text-shadow: 0 0 10px theme('colors.tech-blue' / 40%),
+                 0 0 20px theme('colors.tech-blue' / 30%),
+                 0 0 30px theme('colors.tech-blue' / 20%);
+  }
+}
