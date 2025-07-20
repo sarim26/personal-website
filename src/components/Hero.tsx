@@ -11,7 +11,7 @@ const Hero = () => {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
-            className="font-orbitron text-3xl sm:text-4xl font-bold bg-gradient-to-r from-tech-blue via-neon-purple to-neon-blue bg-clip-text text-transparent inline-block"
+            className="font-orbitron text-4xl sm:text-5xl font-bold bg-gradient-to-r from-tech-blue via-neon-purple to-neon-blue bg-clip-text text-transparent inline-block"
           >
             {"<Name/>"}
           </motion.span>
@@ -28,7 +28,7 @@ const Hero = () => {
           {[...Array(8)].map((_, i) => (
             <div
               key={i}
-              className="absolute h-px bg-gradient-to-r from-transparent via-tech-blue/20 to-transparent"
+              className="absolute h-0.5 bg-gradient-to-r from-transparent via-tech-blue/20 to-transparent"
               style={{
                 top: `${10 + i * 15}%`,
                 left: '-100%',
@@ -52,32 +52,32 @@ const Hero = () => {
         </div>
       </div>
 
-      <div className="text-center relative z-10 max-w-7xl mx-auto">
+      <div className="text-center relative z-10 max-w-[90rem] mx-auto">
         <motion.div
           initial={{ opacity: 0, scale: 0.5 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5 }}
-          className="mb-8 inline-block"
+          className="mb-10 inline-block"
         >
-          <CodeBracketIcon className="h-16 w-16 xs:h-20 xs:w-20 sm:h-24 sm:w-24 text-tech-blue animate-float" />
+          <CodeBracketIcon className="h-20 w-20 xs:h-24 xs:w-24 sm:h-32 sm:w-32 text-tech-blue animate-float" />
         </motion.div>
         
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="space-y-6 mb-10"
+          className="space-y-8 mb-12"
         >
           <motion.p 
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
-            className="font-mono text-sm xs:text-base sm:text-lg tracking-wider bg-tech-blue/10 text-tech-blue py-2 px-4 rounded-full inline-block"
+            className="font-mono text-base xs:text-xl sm:text-2xl tracking-wider bg-tech-blue/10 text-tech-blue py-3 px-6 rounded-full inline-block"
           >
             FULL STACK DEVELOPER
           </motion.p>
           
-          <h1 className="font-orbitron text-4xl xs:text-5xl sm:text-6xl md:text-7xl font-bold text-white mb-6 sm:mb-8 tracking-tight">
+          <h1 className="font-orbitron text-5xl xs:text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-bold text-white mb-8 sm:mb-10 tracking-tight">
             <motion.span
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -90,7 +90,7 @@ const Hero = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.5 }}
-              className="block mt-3 bg-gradient-to-r from-tech-blue via-neon-purple to-neon-blue bg-[length:200%_auto] animate-gradient text-transparent bg-clip-text"
+              className="block mt-4 bg-gradient-to-r from-tech-blue via-neon-purple to-neon-blue bg-[length:200%_auto] animate-gradient text-transparent bg-clip-text"
             >
               Excellence
             </motion.span>
@@ -100,7 +100,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.6 }}
-            className="font-space text-lg xs:text-xl sm:text-2xl md:text-3xl max-w-3xl mx-auto leading-relaxed text-tech-gray-light"
+            className="font-space text-xl xs:text-2xl sm:text-3xl md:text-4xl max-w-4xl mx-auto leading-relaxed text-tech-gray-light"
           >
             Building next-gen web experiences with 
             <span className="text-neon-blue"> React</span>,
@@ -113,19 +113,19 @@ const Hero = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.7 }}
-          className="flex flex-col xs:flex-row gap-5 xs:gap-7 justify-center items-center"
+          className="flex flex-col xs:flex-row gap-6 xs:gap-8 justify-center items-center"
         >
           <a 
             href="https://wa.me/917506060373" 
             target="_blank" 
             rel="noopener noreferrer"
-            className="w-full xs:w-auto inline-block bg-gradient-to-r from-tech-blue to-neon-blue bg-[length:200%_auto] animate-gradient text-tech-dark px-8 sm:px-10 py-4 text-lg rounded-lg font-space font-medium hover:shadow-[0_0_20px_rgba(100,255,218,0.4)] transition-all duration-300"
+            className="w-full xs:w-auto inline-block bg-gradient-to-r from-tech-blue to-neon-blue bg-[length:200%_auto] animate-gradient text-tech-dark px-10 sm:px-12 py-5 text-xl rounded-xl font-space font-medium hover:shadow-[0_0_30px_rgba(100,255,218,0.4)] transition-all duration-300"
           >
             Initialize Project →
           </a>
           <a 
             href="#projects" 
-            className="w-full xs:w-auto inline-block border border-tech-blue text-tech-blue px-8 sm:px-10 py-4 text-lg rounded-lg font-space font-medium hover:bg-tech-blue/10 transition-all duration-300"
+            className="w-full xs:w-auto inline-block border-2 border-tech-blue text-tech-blue px-10 sm:px-12 py-5 text-xl rounded-xl font-space font-medium hover:bg-tech-blue/10 transition-all duration-300"
           >
             View Projects_
           </a>
