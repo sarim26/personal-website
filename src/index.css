@@ -9,20 +9,32 @@
     box-sizing: border-box;
   }
 
-  html, 
-  body, 
-  #root {
-    height: 100%;
-    min-height: 100vh;
-    width: 100%;
-  }
-
   html {
     scroll-behavior: smooth;
   }
+
+  html.lenis {
+    height: auto;
+  }
+  
+  .lenis.lenis-smooth {
+    scroll-behavior: auto;
+  }
+  
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+  
+  .lenis.lenis-scrolling iframe {
+    pointer-events: none;
+  }
   
   body {
-    @apply bg-tech-dark text-white font-space;
+    @apply bg-bg text-text font-space;
     margin: 0;
     overflow-x: hidden;
   }
@@ -31,29 +43,47 @@
 @layer components {
   #about {
     width: 100%;
-    background: #0A0F1A;
+    @apply bg-bg;
+    background-image: linear-gradient(to bottom, theme('colors.bg'), theme('colors.accent.primary'));
   }
   
   #projects {
     width: 100%;
-    background: #0B1221;
+    @apply bg-bg;
+    background-image: linear-gradient(to bottom, theme('colors.accent.primary'), theme('colors.bg'));
   }
   
   #services {
     width: 100%;
-    background: #0C1424;
+    @apply bg-bg;
+    background-image: linear-gradient(to bottom, theme('colors.bg'), theme('colors.accent.secondary'));
   }
   
   #contact {
     width: 100%;
-    background: #0D1322;
+    @apply bg-bg;
+    background-image: linear-gradient(to bottom, theme('colors.accent.secondary'), theme('colors.bg'));
+  }
+
+  .hero-mask {
+    transform-origin: top;
+    will-change: transform;
   }
 }
 
 @layer utilities {
-  .text-shadow-glow {
-    text-shadow: 0 0 10px theme('colors.tech-blue' / 40%),
-                 0 0 20px theme('colors.tech-blue' / 30%),
-                 0 0 30px theme('colors.tech-blue' / 20%);
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent-primary via-accent-hover to-accent-secondary bg-clip-text text-transparent;
+  }
+  
+  .hover-accent {
+    @apply transition-colors duration-300 hover:text-accent-primary;
+  }
+  
+  .section-fade {
+    background: linear-gradient(to bottom,
+      theme('colors.bg'),
+      theme('colors.accent.primary' / 10%)
+    );
   }
 }

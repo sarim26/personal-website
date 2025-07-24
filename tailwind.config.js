@@ -16,22 +16,14 @@ export default {
         'tall': { 'raw': '(min-height: 800px)' },
       },
       colors: {
-        'tech-dark': '#0A192F',
-        'tech-blue': '#64FFDA',
-        'tech-gray': {
-          light: '#8892B0',
-          dark: '#495670',
+        'bg': '#FAFAFA',
+        'text': '#111111',
+        'accent': {
+          'primary': '#AEE6E6',
+          'secondary': '#FDDCDC',
+          'hover': '#D8D5F0',
         },
-        'neon': {
-          blue: '#00F0FF',
-          purple: '#FF00F0',
-          green: '#00FF9D',
-        },
-        'gradient': {
-          start: '#1a1a3d',
-          mid: '#4a2b67',
-          end: '#2b4a67',
-        }
+        'divider': '#E5E5E5',
       },
       fontFamily: {
         orbitron: ['Orbitron', 'sans-serif'],
@@ -39,12 +31,10 @@ export default {
         mono: ['JetBrains Mono', 'monospace'],
       },
       animation: {
-        'glow': 'glow 2s ease-in-out infinite alternate',
         'float': 'float 6s ease-in-out infinite',
         'text-shimmer': 'text-shimmer 2.5s ease-in-out infinite alternate',
         'gradient': 'gradient 15s ease infinite',
         'gradient-slow': 'gradient 25s ease infinite',
-        'line-flow': 'line-flow 10s linear infinite',
         'slide-up': 'slide-up 0.5s ease-out',
         'slide-down': 'slide-down 0.5s ease-out',
         'slide-left': 'slide-left 0.5s ease-out',
@@ -55,10 +45,6 @@ export default {
         'wave': 'wave 8s linear infinite',
       },
       keyframes: {
-        glow: {
-          '0%': { 'box-shadow': '0 0 10px #64FFDA40, 0 0 20px #64FFDA30, 0 0 30px #64FFDA20' },
-          '100%': { 'box-shadow': '0 0 20px #64FFDA50, 0 0 30px #64FFDA40, 0 0 40px #64FFDA30' },
-        },
         float: {
           '0%, 100%': { transform: 'translateY(0)' },
           '50%': { transform: 'translateY(-20px)' },
@@ -71,10 +57,6 @@ export default {
           '0%': { 'background-position': '0% 50%' },
           '50%': { 'background-position': '100% 50%' },
           '100%': { 'background-position': '0% 50%' },
-        },
-        'line-flow': {
-          '0%': { transform: 'translateX(0) translateY(0)' },
-          '100%': { transform: 'translateX(100%) translateY(100%)' },
         },
         'slide-up': {
           '0%': { transform: 'translateY(100px)', opacity: '0' },
@@ -103,14 +85,8 @@ export default {
         },
       },
       backgroundImage: {
-        'tech-gradient': 'linear-gradient(45deg, var(--tw-gradient-from) 0%, var(--tw-gradient-to) 100%)',
-        'glow-gradient': 'linear-gradient(45deg, #64FFDA 0%, #00F0FF 100%)',
-        'hero-gradient': 'radial-gradient(circle at 50% 50%, #4a2b67 0%, #1a1a3d 50%, #0A192F 100%)',
-        'section-gradient': 'linear-gradient(180deg, rgba(10,25,47,0) 0%, rgba(74,43,103,0.1) 100%)',
-        'about-pattern': 'radial-gradient(circle at 50% 50%, #4a2b67 0%, transparent 50%)',
-        'projects-pattern': 'linear-gradient(60deg, rgba(74,43,103,0.1) 25%, transparent 25.5%, transparent 75%, rgba(74,43,103,0.1) 75.5%, rgba(74,43,103,0.1)), linear-gradient(120deg, rgba(74,43,103,0.1) 25%, transparent 25.5%, transparent 75%, rgba(74,43,103,0.1) 75.5%, rgba(74,43,103,0.1))',
-        'services-pattern': 'linear-gradient(0deg, rgba(10,25,47,0) 0%, rgba(100,255,218,0.05) 100%)',
-        'contact-pattern': 'radial-gradient(circle at 25% 25%, rgba(74,43,103,0.1) 0%, transparent 50%), radial-gradient(circle at 75% 75%, rgba(100,255,218,0.05) 0%, transparent 50%)',
+        'hero-gradient': 'linear-gradient(135deg, #FAFAFA, #AEE6E6)',
+        'section-gradient': 'linear-gradient(180deg, #FAFAFA, #FDDCDC)',
       },
     },
   },
