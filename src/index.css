@@ -50,7 +50,7 @@
   #projects {
     width: 100%;
     @apply bg-bg;
-    background-image: linear-gradient(to bottom, theme('colors.accent.primary'), theme('colors.bg'));
+    background-image: linear-gradient(to bottom, theme('colors.bg'), theme('colors.text'));
   }
   
   #services {

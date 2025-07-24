@@ -21,7 +21,7 @@ const Projects = () => {
       image: mayalokImage,
       link: "https://mayalok.com",
       tech: ["Web Design", "Product Design"],
-      bgColor: "bg-white"
+      bgColor: "bg-text text-bg" // Dark background with light text
     },
     {
       title: "Go Fresh",
@@ -29,7 +29,7 @@ const Projects = () => {
       image: goFreshImage,
       link: "https://gofresh.world",
       tech: ["Branding", "Web Design"],
-      bgColor: "bg-[#B4E9D6]" // Fresh mint green
+      bgColor: "bg-bg text-text" // Light background with dark text
     },
     {
       title: "Calley AI",
@@ -37,7 +37,7 @@ const Projects = () => {
       image: calleyImage,
       link: "https://calleyai.tech",
       tech: ["Product Design", "Web Design"],
-      bgColor: "bg-[#D8B4E9]" // Soft purple
+      bgColor: "bg-text text-bg" // Dark background with light text
     },
     {
       title: "Calley Dashboard",
@@ -45,7 +45,7 @@ const Projects = () => {
       image: calleyDashboardImage,
       link: "https://app.calleyai.tech",
       tech: ["Web Design", "Product Design"],
-      bgColor: "bg-[#B4C5E9]" // Soft blue
+      bgColor: "bg-bg text-text" // Light background with dark text
     }
   ]
 
@@ -86,13 +86,12 @@ const Projects = () => {
   return (
     <section 
       ref={containerRef}
-      className="relative min-h-screen bg-black overflow-hidden"
-      id="projects"
+      className="relative min-h-screen w-full overflow-hidden"
     >
       {/* Fixed Header */}
-      <div className="fixed top-0 left-0 w-full z-10 bg-black py-12">
-        <div className="max-w-[90rem] mx-auto px-8">
-          <h2 className="text-[5.5rem] leading-[1.1] tracking-tight font-bold text-white">
+      <div className="fixed top-0 left-0 w-full z-10 bg-text py-6 sm:py-8 md:py-12">
+        <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8">
+          <h2 className="text-[2.5rem] sm:text-[3.5rem] md:text-[5.5rem] leading-[1.1] tracking-tight font-bold text-bg">
             Show<br />
             not tell
           </h2>
@@ -102,7 +101,7 @@ const Projects = () => {
       {/* Horizontal Scrolling Container */}
       <div 
         ref={projectsRef}
-        className="flex items-stretch h-screen pt-[22rem] px-8"
+        className="flex items-stretch h-screen pt-[12rem] sm:pt-[16rem] md:pt-[22rem] px-4 sm:px-6 md:px-8"
       >
         {/* Projects */}
         {projects.map((project, index) => (
@@ -115,12 +114,12 @@ const Projects = () => {
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.5 }}
             viewport={{ once: true, margin: "-20%" }}
-            className={`relative w-[45vw] min-w-[600px] flex-shrink-0 mx-4 rounded-2xl overflow-hidden ${project.bgColor} group`}
+            className={`relative w-[85vw] sm:w-[65vw] md:w-[45vw] min-w-[280px] sm:min-w-[400px] md:min-w-[600px] flex-shrink-0 mx-2 sm:mx-3 md:mx-4 rounded-xl sm:rounded-2xl overflow-hidden ${project.bgColor} group`}
           >
             {/* Project Content */}
-            <div className="relative w-full h-full p-8 flex flex-col">
+            <div className="relative w-full h-full p-4 sm:p-6 md:p-8 flex flex-col">
               {/* Project Image */}
-              <div className="w-full h-[60%] mb-8 overflow-hidden rounded-lg">
+              <div className="w-full h-[50%] sm:h-[55%] md:h-[60%] mb-4 sm:mb-6 md:mb-8 overflow-hidden rounded-lg">
                 <img 
                   src={project.image} 
                   alt={project.title}
@@ -130,15 +129,15 @@ const Projects = () => {
 
               {/* Project Info */}
               <div className="flex-1 flex flex-col justify-between">
-                <h3 className="text-[2.5rem] font-bold text-black mb-4">
+                <h3 className="text-xl sm:text-2xl md:text-[2.5rem] font-bold mb-2 sm:mb-3 md:mb-4">
                   {project.title}
                 </h3>
                 
-                <div className="flex flex-wrap gap-4">
+                <div className="flex flex-wrap gap-2 sm:gap-3 md:gap-4">
                   {project.tech.map(tech => (
                     <span 
                       key={tech}
-                      className="text-sm text-black/70"
+                      className="text-xs sm:text-sm opacity-70"
                     >
                       {tech}
                     </span>
@@ -147,8 +146,8 @@ const Projects = () => {
               </div>
 
               {/* Explore Arrow */}
-              <div className="absolute bottom-8 right-8 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <span className="text-black text-sm flex items-center gap-2">
+              <div className="absolute bottom-4 sm:bottom-6 md:bottom-8 right-4 sm:right-6 md:right-8 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <span className="text-xs sm:text-sm flex items-center gap-2">
                   Explore
                   <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
                 </span>

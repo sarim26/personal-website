@@ -17,7 +17,7 @@ function App() {
       <div id="about">
         <About />
       </div>
-      <div id="projects">
+      <div id="projects" className="min-h-screen">
         <Projects />
       </div>
       <Testimonials />

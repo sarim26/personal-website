@@ -35,37 +35,37 @@ const FAQ = () => {
   ];
 
   return (
-    <div id="faq" className="min-h-screen w-full bg-black relative flex items-center justify-center py-20">
+    <div id="faq" className="min-h-screen w-full bg-black relative flex items-center justify-center py-12 sm:py-16 md:py-20">
       <div className="max-w-[90rem] mx-auto px-4 xs:px-6 sm:px-8">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-[clamp(2.5rem,5vw,4rem)] font-bold text-white/90 mb-4">
+          <h2 className="text-[clamp(2rem,5vw,4rem)] font-bold text-white/90 mb-3 sm:mb-4">
             Frequently asked questions_
           </h2>
-          <p className="text-white/60 text-lg mb-12">
+          <p className="text-white/60 text-base sm:text-lg mb-8 sm:mb-12">
             Everything you need to know about our services and process.
           </p>
 
-          <div className="space-y-6">
+          <div className="space-y-4 sm:space-y-6">
             {faqs.map((faq, index) => (
               <div 
                 key={index}
-                className="border-b border-white/10 pb-6"
+                className="border-b border-white/10 pb-4 sm:pb-6"
               >
                 <button
                   onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                  className="w-full flex justify-between items-center group"
+                  className="w-full flex justify-between items-start sm:items-center group"
                 >
-                  <span className="text-xl font-medium text-white/80 text-left group-hover:text-white transition-colors">
+                  <span className="text-lg sm:text-xl font-medium text-white/80 text-left group-hover:text-white transition-colors pr-4">
                     {faq.question}
                   </span>
-                  <span className={`ml-4 transition-transform duration-300 ${openIndex === index ? 'rotate-180' : ''}`}>
-                    <svg className="w-6 h-6 text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <span className={`ml-2 sm:ml-4 flex-shrink-0 mt-1 sm:mt-0 transition-transform duration-300 ${openIndex === index ? 'rotate-180' : ''}`}>
+                    <svg className="w-5 h-5 sm:w-6 sm:h-6 text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                     </svg>
                   </span>
                 </button>
                 {openIndex === index && (
-                  <div className="mt-4 text-white/60 text-lg">
+                  <div className="mt-3 sm:mt-4 text-white/60 text-base sm:text-lg">
                     {faq.answer}
                   </div>
                 )}
@@ -73,16 +73,16 @@ const FAQ = () => {
             ))}
           </div>
 
-          <div className="mt-12 text-center">
-            <h3 className="text-2xl font-bold text-white/90 mb-4">
+          <div className="mt-8 sm:mt-12 text-center">
+            <h3 className="text-xl sm:text-2xl font-bold text-white/90 mb-3 sm:mb-4">
               Still have questions?
             </h3>
-            <p className="text-white/60 mb-8">
+            <p className="text-white/60 text-base sm:text-lg mb-6 sm:mb-8">
               Can't find the answer you're looking for? Feel free to reach out.
             </p>
             <button
               onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-              className="bg-white text-black px-8 py-3 rounded-lg font-medium hover:bg-white/90 transition-all font-space relative overflow-hidden group"
+              className="bg-white text-black px-6 sm:px-8 py-2.5 sm:py-3 rounded-lg font-medium hover:bg-white/90 transition-all font-space relative overflow-hidden group text-sm sm:text-base"
             >
               <span className="relative z-10">Ready to start?</span>
               <div className="absolute inset-0 bg-black/5 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>

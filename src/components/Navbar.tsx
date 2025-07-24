@@ -4,6 +4,7 @@ const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
   const [navTextColor, setNavTextColor] = useState<'black' | 'white'>('black');
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -72,6 +73,7 @@ const Navbar = () => {
         top: elementPosition - offset,
         behavior: 'smooth'
       });
+      setIsMobileMenuOpen(false); // Close mobile menu after clicking
     }
   };
 
@@ -93,46 +95,79 @@ const Navbar = () => {
     return isActive ? baseColor : `${inactiveColor} ${hoverColor}`;
   };
 
+  const navigationItems = [
+    { id: 'about', label: 'About' },
+    { id: 'projects', label: 'Work' },
+    { id: 'testimonials', label: 'Testimonials' },
+    { id: 'faq', label: 'FAQ' },
+    { id: 'contact', label: 'Contact' }
+  ];
+
   return (
-    <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-black/10 backdrop-blur-sm' : 'bg-transparent'}`}>
-      <div className="max-w-[90rem] mx-auto px-4 xs:px-6 sm:px-8">
-        <div className="flex items-center justify-between h-20">
-          {/* Brand */}
-          <button 
-            onClick={() => scrollToSection('hero')} 
-            className={`text-2xl font-bold transition-colors font-orbitron ${getBrandTextColor()}`}
-          >
-            Sarim Shaikh
-          </button>
+    <>
+      <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-black/10 backdrop-blur-sm' : 'bg-transparent'}`}>
+        <div className="max-w-[90rem] mx-auto px-4 xs:px-6 sm:px-8">
+          <div className="flex items-center justify-between h-16 sm:h-20">
+            {/* Brand */}
+            <button 
+              onClick={() => scrollToSection('hero')} 
+              className={`text-xl sm:text-2xl font-bold transition-colors font-orbitron ${getBrandTextColor()}`}
+            >
+              Sarim Shaikh
+            </button>
 
-          {/* Navigation Links */}
-          <div className="hidden md:flex items-center space-x-8">
-            {[
-              { id: 'about', label: 'About' },
-              { id: 'projects', label: 'Work' },
-              { id: 'testimonials', label: 'Testimonials' },
-              { id: 'faq', label: 'FAQ' },
-              { id: 'contact', label: 'Contact' }
-            ].map(({ id, label }) => (
-              <button 
-                key={id}
-                onClick={() => scrollToSection(id)}
-                className={`transition-colors font-space ${getNavItemColor(id)}`}
-              >
-                {label}
-              </button>
-            ))}
+            {/* Navigation Links - Desktop */}
+            <div className="hidden md:flex items-center space-x-8">
+              {navigationItems.map(({ id, label }) => (
+                <button 
+                  key={id}
+                  onClick={() => scrollToSection(id)}
+                  className={`transition-colors font-space ${getNavItemColor(id)}`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            {/* Mobile Menu Button */}
+            <button 
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className={`md:hidden p-2 ${navTextColor === 'black' ? 'text-black' : 'text-white'}`}
+              aria-label="Toggle mobile menu"
+            >
+              <div className="w-6 h-5 relative flex flex-col justify-between">
+                <span className={`w-full h-0.5 bg-current transform transition-all duration-300 ${isMobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></span>
+                <span className={`w-full h-0.5 bg-current transition-all duration-300 ${isMobileMenuOpen ? 'opacity-0' : ''}`}></span>
+                <span className={`w-full h-0.5 bg-current transform transition-all duration-300 ${isMobileMenuOpen ? '-rotate-45 -translate-y-2' : ''}`}></span>
+              </div>
+            </button>
           </div>
+        </div>
+      </nav>
 
-          {/* Mobile Menu Button */}
-          <button className={`md:hidden ${navTextColor === 'black' ? 'text-black' : 'text-white'}`}>
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
+      {/* Mobile Menu Overlay */}
+      <div 
+        className={`fixed inset-0 bg-black/95 z-40 transition-all duration-300 md:hidden ${
+          isMobileMenuOpen 
+            ? 'opacity-100 pointer-events-auto' 
+            : 'opacity-0 pointer-events-none'
+        }`}
+      >
+        <div className="flex flex-col items-center justify-center min-h-screen space-y-8">
+          {navigationItems.map(({ id, label }) => (
+            <button 
+              key={id}
+              onClick={() => scrollToSection(id)}
+              className={`text-2xl font-space text-white/60 hover:text-white transition-colors ${
+                activeSection === id ? 'text-white' : ''
+              }`}
+            >
+              {label}
+            </button>
+          ))}
         </div>
       </div>
-    </nav>
+    </>
   );
 };
 

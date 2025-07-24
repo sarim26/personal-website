@@ -119,7 +119,7 @@ const About = () => {
             <div className="max-w-[65rem] mx-auto">
               <h2 
                 ref={headingRef}
-                className="relative font-orbitron text-[clamp(2.5rem,5.5vw,5rem)] leading-[1.1] font-bold"
+                className="relative font-orbitron text-[clamp(2rem,5vw,5rem)] leading-[1.1] font-bold"
               >
                 <div className="relative mb-4">
                   <span className="text-text">I create be</span>

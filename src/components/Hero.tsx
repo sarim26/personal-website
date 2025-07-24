@@ -125,16 +125,12 @@ const Hero = () => {
               href="#contact"
               className="group relative flex items-center space-x-2 text-text transition-colors duration-300"
             >
-              <span className="text-lg font-medium relative z-10 group-hover:text-bg transition-colors duration-300">Start Project</span>
-              <span className="transform group-hover:translate-x-1 transition-transform duration-300 relative z-10 group-hover:text-bg">→</span>
               <div className="absolute inset-0 bg-text/0 group-hover:bg-text transition-colors duration-300"></div>
             </a>
             <a 
               href="#work"
               className="group relative flex items-center space-x-2 text-text transition-colors duration-300"
             >
-              <span className="text-lg font-medium relative z-10 group-hover:text-bg transition-colors duration-300">View Work</span>
-              <span className="transform group-hover:translate-x-1 transition-transform duration-300 relative z-10 group-hover:text-bg">→</span>
               <div className="absolute inset-0 bg-text/0 group-hover:bg-text transition-colors duration-300"></div>
             </a>
           </div>

@@ -58,33 +58,33 @@ const Testimonials = () => {
       {testimonials.map((testimonial, index) => (
         <div 
           key={testimonial.name}
-          className={`panel min-h-screen w-full ${testimonial.bgColor} relative flex items-center justify-center`}
+          className={`panel min-h-screen w-full ${testimonial.bgColor} relative flex items-center justify-center py-12 sm:py-16 md:py-20`}
         >
           <div className="max-w-[90rem] mx-auto px-4 xs:px-6 sm:px-8">
-            <h2 className={`text-2xl font-bold mb-12 ${testimonial.textColor}/80`}>Clients are saying</h2>
+            <h2 className={`text-xl sm:text-2xl font-bold mb-8 sm:mb-12 ${testimonial.textColor}/80`}>Clients are saying</h2>
             
             {/* Profile */}
-            <div className="flex items-center mb-12">
-              <div className={`w-12 h-12 rounded-full ${testimonial.textColor}/10 mr-4`}></div>
+            <div className="flex items-center mb-8 sm:mb-12">
+              <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full ${testimonial.textColor}/10 mr-3 sm:mr-4`}></div>
               <div>
-                <h3 className={`font-bold ${testimonial.textColor}/80`}>{testimonial.name}</h3>
-                <p className={`${testimonial.textColor}/60`}>{testimonial.role}</p>
+                <h3 className={`text-sm sm:text-base font-bold ${testimonial.textColor}/80`}>{testimonial.name}</h3>
+                <p className={`text-sm sm:text-base ${testimonial.textColor}/60`}>{testimonial.role}</p>
               </div>
             </div>
 
             {/* Quote */}
             <div className="max-w-4xl">
-              <p className={`text-[clamp(2rem,4vw,3.5rem)] leading-[1.2] font-bold ${testimonial.textColor}/80 mb-12`}>
+              <p className={`text-[clamp(1.75rem,4vw,3.5rem)] leading-[1.2] font-bold ${testimonial.textColor}/80 mb-8 sm:mb-12`}>
                 {testimonial.quote}
               </p>
             </div>
 
             {/* Companies */}
             <div className="mt-auto">
-              <p className={`${testimonial.textColor}/60 mb-4`}>{testimonial.name} has been with</p>
-              <div className="flex gap-6">
+              <p className={`text-sm sm:text-base ${testimonial.textColor}/60 mb-3 sm:mb-4`}>{testimonial.name} has been with</p>
+              <div className="flex flex-wrap gap-4 sm:gap-6">
                 {testimonial.companies.map(company => (
-                  <div key={company} className={`${testimonial.textColor}/80 font-bold`}>
+                  <div key={company} className={`text-sm sm:text-base ${testimonial.textColor}/80 font-bold`}>
                     {company}
                   </div>
                 ))}
