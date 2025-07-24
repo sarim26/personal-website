@@ -74,8 +74,8 @@ const Projects = () => {
         {
           opacity: 1,
           y: 0,
-          duration: 1,
-          ease: "power3.out",
+          duration: 0.6, // Reduced from 1 to 0.6 for faster initial animation
+          ease: "power2.out",
           scrollTrigger: {
             trigger: container,
             start: "top bottom",
@@ -90,15 +90,16 @@ const Projects = () => {
         scrollTrigger: {
           trigger: container,
           start: "top top",
-          end: "+=300%",
+          end: "+=200%", // Reduced from 300% to 200% for more sensitive scrolling
           pin: true,
-          scrub: 1,
+          scrub: 0.5, // Changed from 1 to 0.5 for more immediate response
+          anticipatePin: 1, // Added for smoother pin start
         }
       })
 
       timeline.to(projectsWrapper, {
         x: () => -(projectsWrapper.scrollWidth - window.innerWidth + 32),
-        ease: "none",
+        ease: "power1.out", // Added slight easing for smoother motion
       })
     })
 
