@@ -17,34 +17,38 @@ const Projects = () => {
   const projects = [
     {
       title: "DCS Decorations",
-      description: "A modern e-commerce platform with seamless user experience",
+      description: "A modern e-commerce platform for luxury home decor. Built with Next.js and Shopify, featuring real-time inventory management and AR product previews.",
       image: mayalokImage,
       link: "https://mayalok.com",
-      tech: ["Web Design", "Product Design"],
+      tech: ["React Typescript", "JavaScript", "TailwindCSS", "Node.js"],
+      github: "https://github.com/sarim26/DCSDecorations.git",
       bgColor: "bg-text text-bg" // Dark background with light text
     },
     {
       title: "Go Fresh",
-      description: "Fresh produce delivery platform with real-time tracking",
+      description: "Farm-to-table delivery platform connecting local farmers with consumers. Implemented real-time tracking and inventory management system.",
       image: goFreshImage,
       link: "https://gofresh.world",
-      tech: ["Branding", "Web Design"],
+      tech: ["React", "Node.js", "Google Firebase"],
+      github: "https://github.com/sarim26/Go-Fresh.git",
       bgColor: "bg-bg text-text" // Light background with dark text
     },
     {
       title: "Calley AI",
-      description: "AI-powered scheduling and automation platform",
+      description: "AI-powered outreach automation platform. Built with ethical scraping practices and a lightweight front-end stack. Led core architecture design.",
       image: calleyImage,
       link: "https://calleyai.tech",
-      tech: ["Product Design", "Web Design"],
+      tech: ["React", "Python", "TwailwindCSS", "JavaScript"],
+      github: "https://github.com/username/calley-ai",
       bgColor: "bg-text text-bg" // Dark background with light text
     },
     {
       title: "Calley Dashboard",
-      description: "Advanced analytics and management dashboard",
+      description: "Advanced analytics dashboard for Calley AI. Features real-time data visualization, campaign tracking, and performance metrics.",
       image: calleyDashboardImage,
       link: "https://app.calleyai.tech",
-      tech: ["Web Design", "Product Design"],
+      tech: ["React", "Python", "Firebase", "Azure OpenAI", "Typescript"],
+      github: "https://github.com/username/calley-dashboard",
       bgColor: "bg-bg text-text" // Light background with dark text
     }
   ]
@@ -135,7 +139,7 @@ const Projects = () => {
   return (
     <section 
       ref={containerRef}
-      className="relative min-h-screen w-full overflow-hidden"
+      className="relative min-h-screen w-full overflow-hidden pb-[20vh]"
     >
       {/* Fixed Header */}
       <div className="fixed top-0 left-0 w-full z-10 bg-text py-6 sm:py-8 md:py-12">
@@ -185,26 +189,58 @@ const Projects = () => {
 
               {/* Project Info */}
               <div className="flex-1 flex flex-col justify-between">
-                <h3 className="text-xl sm:text-2xl md:text-[2.5rem] font-bold mb-2 sm:mb-3 md:mb-4">
-                  {project.title}
-                </h3>
+                <div>
+                  <h3 className="text-xl sm:text-2xl md:text-[2.5rem] font-bold mb-2 sm:mb-3 md:mb-4">
+                    {project.title}
+                  </h3>
+                  <p className="text-sm sm:text-base opacity-80 mb-4 line-clamp-3">
+                    {project.description}
+                  </p>
+                </div>
                 
-                <div className="flex flex-wrap gap-2 sm:gap-3 md:gap-4">
-                  {project.tech.map(tech => (
-                    <span 
-                      key={tech}
-                      className="text-xs sm:text-sm opacity-70"
+                <div className="space-y-4">
+                  <div className="flex flex-wrap gap-2 sm:gap-3">
+                    {project.tech.map(tech => (
+                      <span 
+                        key={tech}
+                        className="px-3 py-1 text-xs sm:text-sm rounded-full bg-text/10"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                  
+                  <div className="flex items-center gap-4">
+                    <a 
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs sm:text-sm flex items-center gap-2 opacity-70 hover:opacity-100 transition-opacity"
                     >
-                      {tech}
-                    </span>
-                  ))}
+                      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                      </svg>
+                      GitHub
+                    </a>
+                    <a 
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs sm:text-sm flex items-center gap-2 opacity-70 hover:opacity-100 transition-opacity"
+                    >
+                      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                      </svg>
+                      Live Demo
+                    </a>
+                  </div>
                 </div>
               </div>
 
               {/* Explore Arrow */}
               <div className="absolute bottom-4 sm:bottom-6 md:bottom-8 right-4 sm:right-6 md:right-8 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 <span className="text-xs sm:text-sm flex items-center gap-2">
-                  Explore
+                  View Project
                   <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
                 </span>
               </div>

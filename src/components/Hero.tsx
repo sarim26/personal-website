@@ -75,23 +75,27 @@ const Hero = () => {
           ref={headingRef}
           className="text-[clamp(2.5rem,8vw,5.5rem)] leading-[1.1] font-bold text-text mb-8"
         >
-         
           <div className="overflow-hidden">
-            <span className="block">Building, learning,</span>
+            <span className="block">I craft digital</span>
           </div>
           <div className="overflow-hidden">
-            <span className="block">and shipping.</span>
+            <span className="block">experiences that</span>
+          </div>
+          <div className="overflow-hidden">
+            <span className="block">make an impact.</span>
           </div>
         </h1>
 
-        
-
-        {/* Tagline */}
+        {/* Animated Tagline */}
         <div className="mb-20">
-          <h3 className="text-2xl font-bold text-text mb-4">"Learning. Building. Shipping."</h3>
+          <h3 className="text-2xl font-bold text-text mb-4 flex items-center">
+            <span className="animate-pulse-slow">⚡</span>
+            <span className="ml-3">Full-stack Developer & AI Enthusiast</span>
+          </h3>
           <p className="text-lg text-text/60 max-w-3xl">
-            I create intuitive digital experiences that engage users and help businesses grow, 
-            while exploring new technologies as a student and founder.
+            I build fast, elegant web products while documenting the journey. Focused on creating 
+            intuitive digital experiences that engage users and help businesses grow. Currently exploring 
+            the intersection of AI and web development.
           </p>
         </div>
 
@@ -110,7 +114,7 @@ const Hero = () => {
           </div>
           <div>
             <h3 className="stat-number text-[2.5rem] font-bold bg-gradient-to-r from-text via-accent-hover to-text bg-[length:200%_100%] bg-clip-text text-transparent mb-2">50+</h3>
-            <p className="text-sm text-text/60">Projects Completed</p>
+            <p className="text-sm text-text/60">Projects Shipped</p>
           </div>
           <div>
             <h3 className="stat-number text-[2.5rem] font-bold bg-gradient-to-r from-text via-text/80 to-text bg-[length:200%_100%] bg-clip-text text-transparent mb-2">Global</h3>
