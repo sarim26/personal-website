@@ -61,6 +61,27 @@ const Projects = () => {
 
     // Set up horizontal scroll animation
     let ctx = gsap.context(() => {
+      // Initial slide-in animation for the entire section
+      gsap.fromTo(container, 
+        { 
+          opacity: 0,
+          y: 100 
+        },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 1,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: container,
+            start: "top bottom",
+            end: "top center",
+            scrub: false,
+          }
+        }
+      )
+
+      // Horizontal scroll animation
       const timeline = gsap.timeline({
         scrollTrigger: {
           trigger: container,
@@ -83,6 +104,34 @@ const Projects = () => {
     }
   }, [])
 
+  // Animation variants for project cards
+  const containerVariants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: 0.2
+      }
+    }
+  }
+
+  const projectVariants = {
+    hidden: { 
+      opacity: 0,
+      x: -50,
+      y: 50
+    },
+    visible: {
+      opacity: 1,
+      x: 0,
+      y: 0,
+      transition: {
+        type: "spring",
+        stiffness: 100,
+        damping: 12
+      }
+    }
+  }
+
   return (
     <section 
       ref={containerRef}
@@ -91,16 +140,26 @@ const Projects = () => {
       {/* Fixed Header */}
       <div className="fixed top-0 left-0 w-full z-10 bg-text py-6 sm:py-8 md:py-12">
         <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8">
-          <h2 className="text-[2.5rem] sm:text-[3.5rem] md:text-[5.5rem] leading-[1.1] tracking-tight font-bold text-bg">
+          <motion.h2 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            viewport={{ once: true }}
+            className="text-[2.5rem] sm:text-[3.5rem] md:text-[5.5rem] leading-[1.1] tracking-tight font-bold text-bg"
+          >
             Show<br />
             not tell
-          </h2>
+          </motion.h2>
         </div>
       </div>
 
       {/* Horizontal Scrolling Container */}
-      <div 
+      <motion.div 
         ref={projectsRef}
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-20%" }}
         className="flex items-stretch h-screen pt-[12rem] sm:pt-[16rem] md:pt-[22rem] px-4 sm:px-6 md:px-8"
       >
         {/* Projects */}
@@ -110,10 +169,7 @@ const Projects = () => {
             href={project.link}
             target="_blank"
             rel="noopener noreferrer"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true, margin: "-20%" }}
+            variants={projectVariants}
             className={`relative w-[85vw] sm:w-[65vw] md:w-[45vw] min-w-[280px] sm:min-w-[400px] md:min-w-[600px] flex-shrink-0 mx-2 sm:mx-3 md:mx-4 rounded-xl sm:rounded-2xl overflow-hidden ${project.bgColor} group`}
           >
             {/* Project Content */}
@@ -155,7 +211,7 @@ const Projects = () => {
             </div>
           </motion.a>
         ))}
-      </div>
+      </motion.div>
     </section>
   )
 }
