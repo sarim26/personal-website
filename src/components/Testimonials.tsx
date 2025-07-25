@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -7,6 +7,9 @@ gsap.registerPlugin(ScrollTrigger)
 
 const Testimonials = () => {
   const testimonialsRef = useRef<HTMLDivElement>(null)
+  const headingRef = useRef<HTMLDivElement>(null)
+  const [currentSlide, setCurrentSlide] = useState(0)
+  const [isVisible, setIsVisible] = useState(false)
 
   const testimonials = [
     {
@@ -38,12 +41,26 @@ const Testimonials = () => {
   useEffect(() => {
     const panels = gsap.utils.toArray<HTMLElement>('.panel')
     
+    // Create ScrollTrigger for the heading visibility
+    ScrollTrigger.create({
+      trigger: testimonialsRef.current,
+      start: "top top",
+      end: () => `+=${panels.length * window.innerHeight}`,
+      onEnter: () => setIsVisible(true),
+      onLeave: () => setIsVisible(false),
+      onEnterBack: () => setIsVisible(true),
+      onLeaveBack: () => setIsVisible(false)
+    })
+
+    // Create ScrollTriggers for panels
     panels.forEach((panel, i) => {
       ScrollTrigger.create({
         trigger: panel,
         start: "top top",
         pin: true,
-        pinSpacing: false
+        pinSpacing: false,
+        onEnter: () => setCurrentSlide(i),
+        onEnterBack: () => setCurrentSlide(i)
       })
     })
 
@@ -54,15 +71,25 @@ const Testimonials = () => {
 
   return (
     <div id="testimonials" ref={testimonialsRef} className="relative">
+      {/* Fixed "Clients are saying" heading */}
+      <div 
+        ref={headingRef}
+        className={`fixed top-0 left-0 w-full z-10 pointer-events-none ${isVisible ? 'block' : 'hidden'}`}
+      >
+        <div className="max-w-[90rem] mx-auto px-4 xs:px-6 sm:px-8 pt-12 sm:pt-16 md:pt-20">
+          <h2 className={`text-3xl sm:text-4xl md:text-5xl font-bold transition-colors duration-300 ${testimonials[currentSlide].textColor}/80`}>
+            Clients are saying
+          </h2>
+        </div>
+      </div>
+
       {/* Testimonial Panels */}
       {testimonials.map((testimonial, index) => (
         <div 
           key={testimonial.name}
           className={`panel min-h-screen w-full ${testimonial.bgColor} relative flex items-center justify-center py-12 sm:py-16 md:py-20`}
         >
-          <div className="max-w-[90rem] mx-auto px-4 xs:px-6 sm:px-8">
-            <h2 className={`text-xl sm:text-2xl font-bold mb-8 sm:mb-12 ${testimonial.textColor}/80`}>Clients are saying</h2>
-            
+          <div className="max-w-[90rem] mx-auto px-4 xs:px-6 sm:px-8">            
             {/* Profile */}
             <div className="flex items-center mb-8 sm:mb-12">
               <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full ${testimonial.textColor}/10 mr-3 sm:mr-4`}></div>
