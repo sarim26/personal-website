@@ -39,7 +39,7 @@ const FAQ = () => {
       <div className="max-w-[90rem] mx-auto px-4 xs:px-6 sm:px-8">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-[clamp(2rem,5vw,4rem)] font-bold text-white/90 mb-3 sm:mb-4">
-            Frequently asked questions_
+            Frequently asked questions
           </h2>
           <p className="text-white/60 text-base sm:text-lg mb-8 sm:mb-12">
             Everything you need to know about our services and process.

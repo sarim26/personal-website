@@ -56,7 +56,7 @@ const Contact = () => {
                   className="w-full bg-black text-white px-6 sm:px-8 py-2.5 sm:py-3 rounded-lg font-medium hover:bg-black/90 transition-all disabled:opacity-50 disabled:hover:bg-black font-space relative overflow-hidden group text-sm sm:text-base"
                 >
                   <span className="relative z-10">
-                    {state.submitting ? "Sending..." : "Send Message_"}
+                    {state.submitting ? "Sending..." : "Send Message"}
                   </span>
                   <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
                 </button>

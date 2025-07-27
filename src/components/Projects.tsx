@@ -1,7 +1,8 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Modal from './Modal'
 import mayalokImage from '../assets/mayalok.png'
 import goFreshImage from '../assets/GoFresh.png'
 import calleyImage from '../assets/calley.png'
@@ -10,11 +11,24 @@ import calleyDashboardImage from '../assets/CalleyDashboard.png'
 // Register GSAP plugins
 gsap.registerPlugin(ScrollTrigger)
 
+interface Project {
+  title: string;
+  description: string;
+  image: string;
+  link: string;
+  tech: string[];
+  github: string;
+  bgColor: string;
+  owner?: string;
+  details?: string;
+}
+
 const Projects = () => {
   const containerRef = useRef<HTMLDivElement>(null)
   const projectsRef = useRef<HTMLDivElement>(null)
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null)
 
-  const projects = [
+  const projects: Project[] = [
     {
       title: "DCS Decorations",
       description: "A modern e-commerce platform for luxury home decor. Built with Next.js and Shopify, featuring real-time inventory management and AR product previews.",
@@ -22,7 +36,9 @@ const Projects = () => {
       link: "https://mayalok.com",
       tech: ["React Typescript", "JavaScript", "TailwindCSS", "Node.js"],
       github: "https://github.com/sarim26/DCSDecorations.git",
-      bgColor: "bg-text text-bg" // Dark background with light text
+      bgColor: "bg-text text-bg",
+      owner: "Maya Lok Interiors",
+      details: "Led the development of DCS Decorations' e-commerce platform from concept to launch. Implemented key features including:\n\n- Real-time inventory synchronization with Shopify\n- AR-powered product visualization\n- Custom CMS for content management\n- Integrated payment gateway with multiple options\n- Mobile-first responsive design\n- SEO optimization resulting in 40% organic traffic increase\n\nThe platform successfully processes over 500 orders monthly with a 99.9% uptime."
     },
     {
       title: "Go Fresh",
@@ -31,7 +47,9 @@ const Projects = () => {
       link: "https://gofresh.world",
       tech: ["React", "Node.js", "Google Firebase"],
       github: "https://github.com/sarim26/Go-Fresh.git",
-      bgColor: "bg-bg text-text" // Light background with dark text
+      bgColor: "bg-bg text-text",
+      owner: "Fresh Foods Co.",
+      details: "Developed Go Fresh's delivery platform to bridge the gap between local farmers and consumers. Key achievements include:\n\n- Built real-time delivery tracking system\n- Implemented inventory management with predictive analytics\n- Created farmer onboarding and verification system\n- Integrated route optimization for delivery efficiency\n- Developed quality control and rating system\n\nThe platform now serves over 1000 customers and partners with 50+ local farmers."
     },
     {
       title: "Calley AI",
@@ -40,7 +58,9 @@ const Projects = () => {
       link: "https://calleyai.tech",
       tech: ["React", "Python", "TwailwindCSS", "JavaScript"],
       github: "https://github.com/username/calley-ai",
-      bgColor: "bg-text text-bg" // Dark background with light text
+      bgColor: "bg-text text-bg",
+      owner: "Calley Tech",
+      details: "Architected and developed Calley AI's outreach automation platform. Notable features include:\n\n- AI-powered email personalization engine\n- Ethical data collection system\n- Advanced campaign analytics\n- A/B testing framework\n- Integration with major CRM platforms\n- Custom email template builder\n\nThe platform has helped clients achieve 3x higher response rates compared to traditional outreach methods."
     },
     {
       title: "Calley Dashboard",
@@ -49,7 +69,9 @@ const Projects = () => {
       link: "https://app.calleyai.tech",
       tech: ["React", "Python", "Firebase", "Azure OpenAI", "Typescript"],
       github: "https://github.com/username/calley-dashboard",
-      bgColor: "bg-bg text-text" // Light background with dark text
+      bgColor: "bg-bg text-text",
+      owner: "Calley Tech",
+      details: "Designed and implemented Calley AI's analytics dashboard. Key features include:\n\n- Real-time performance monitoring\n- Custom data visualization components\n- Campaign success prediction models\n- Automated reporting system\n- User behavior analytics\n- Integration with multiple data sources\n\nThe dashboard processes and visualizes data from over 1 million outreach attempts daily."
     }
   ]
 
@@ -74,7 +96,7 @@ const Projects = () => {
         {
           opacity: 1,
           y: 0,
-          duration: 0.6, // Reduced from 1 to 0.6 for faster initial animation
+          duration: 0.6,
           ease: "power2.out",
           scrollTrigger: {
             trigger: container,
@@ -90,16 +112,21 @@ const Projects = () => {
         scrollTrigger: {
           trigger: container,
           start: "top top",
-          end: "+=200%", // Reduced from 300% to 200% for more sensitive scrolling
+          end: "+=150%", // Reduced from 200% to 150% to make scrolling more sensitive
           pin: true,
-          scrub: 0.5, // Changed from 1 to 0.5 for more immediate response
-          anticipatePin: 1, // Added for smoother pin start
+          scrub: 0.3, // Reduced from 0.5 to 0.3 for faster response
+          anticipatePin: 1,
+          snap: {
+            snapTo: 1 / (projects.length - 1), // Snap to each project
+            duration: { min: 0.2, max: 0.4 }, // Quick but smooth snapping
+            ease: "power1.inOut"
+          }
         }
       })
 
       timeline.to(projectsWrapper, {
         x: () => -(projectsWrapper.scrollWidth - window.innerWidth + 32),
-        ease: "power1.out", // Added slight easing for smoother motion
+        ease: "none", // Removed easing for more direct control
       })
     })
 
@@ -137,6 +164,83 @@ const Projects = () => {
     }
   }
 
+  const ProjectDetails = ({ project }: { project: Project }) => (
+    <div className="space-y-6 sm:space-y-8">
+      {/* Project Header */}
+      <div className="flex flex-col space-y-3 sm:space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold">{project.title}</h3>
+          <span className="text-sm sm:text-base opacity-70">by {project.owner}</span>
+        </div>
+        
+        <div className="flex flex-wrap gap-1.5 sm:gap-2">
+          {project.tech.map(tech => (
+            <span 
+              key={tech}
+              className="px-2 sm:px-3 py-1 sm:py-1.5 text-xs sm:text-sm rounded-full bg-text/10 font-medium"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* Project Image */}
+      <div className="aspect-video w-full overflow-hidden rounded-lg sm:rounded-xl">
+        <img 
+          src={project.image} 
+          alt={project.title}
+          className="w-full h-full object-cover object-top"
+        />
+      </div>
+      
+      {/* Project Description */}
+      <div className="space-y-4 sm:space-y-6">
+        <p className="text-base sm:text-lg md:text-xl opacity-90 leading-relaxed">
+          {project.description}
+        </p>
+
+        <div className="prose prose-sm sm:prose-base md:prose-lg max-w-none text-text/80">
+          {project.details?.split('\n').map((paragraph, index) => (
+            paragraph.startsWith('-') ? (
+              <ul key={index} className="list-disc pl-4 my-2">
+                <li className="text-sm sm:text-base md:text-lg">{paragraph.substring(2)}</li>
+              </ul>
+            ) : (
+              paragraph && <p key={index} className="text-sm sm:text-base md:text-lg my-3 sm:my-4">{paragraph}</p>
+            )
+          ))}
+        </div>
+      </div>
+
+      {/* Project Links */}
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-2 sm:pt-4">
+        <a 
+          href={project.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-lg bg-text text-bg text-sm sm:text-base font-medium hover:bg-text/90 transition-colors"
+        >
+          <svg className="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+          </svg>
+          View on GitHub
+        </a>
+        <a 
+          href={project.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-lg bg-text/10 text-text text-sm sm:text-base font-medium hover:bg-text/20 transition-colors"
+        >
+          <svg className="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+          </svg>
+          Visit Live Site
+        </a>
+      </div>
+    </div>
+  )
+
   return (
     <section 
       ref={containerRef}
@@ -169,13 +273,11 @@ const Projects = () => {
       >
         {/* Projects */}
         {projects.map((project, index) => (
-          <motion.a
+          <motion.div
             key={project.title}
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
             variants={projectVariants}
-            className={`relative w-[85vw] sm:w-[65vw] md:w-[45vw] min-w-[280px] sm:min-w-[400px] md:min-w-[600px] flex-shrink-0 mx-2 sm:mx-3 md:mx-4 rounded-xl sm:rounded-2xl overflow-hidden ${project.bgColor} group`}
+            className={`relative w-[85vw] sm:w-[65vw] md:w-[45vw] min-w-[280px] sm:min-w-[400px] md:min-w-[600px] flex-shrink-0 mx-2 sm:mx-3 md:mx-4 rounded-xl sm:rounded-2xl overflow-hidden ${project.bgColor} group cursor-pointer`}
+            onClick={() => setSelectedProject(project)}
           >
             {/* Project Content */}
             <div className="relative w-full h-full p-4 sm:p-6 md:p-8 flex flex-col">
@@ -210,45 +312,28 @@ const Projects = () => {
                       </span>
                     ))}
                   </div>
-                  
-                  <div className="flex items-center gap-4">
-                    <a 
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs sm:text-sm flex items-center gap-2 opacity-70 hover:opacity-100 transition-opacity"
-                    >
-                      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                      </svg>
-                      GitHub
-                    </a>
-                    <a 
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs sm:text-sm flex items-center gap-2 opacity-70 hover:opacity-100 transition-opacity"
-                    >
-                      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-                      </svg>
-                      Live Demo
-                    </a>
-                  </div>
                 </div>
               </div>
 
               {/* Explore Arrow */}
               <div className="absolute bottom-4 sm:bottom-6 md:bottom-8 right-4 sm:right-6 md:right-8 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 <span className="text-xs sm:text-sm flex items-center gap-2">
-                  View Project
+                  View Details
                   <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
                 </span>
               </div>
             </div>
-          </motion.a>
+          </motion.div>
         ))}
       </motion.div>
+
+      {/* Project Details Modal */}
+      <Modal
+        isOpen={!!selectedProject}
+        onClose={() => setSelectedProject(null)}
+      >
+        {selectedProject && <ProjectDetails project={selectedProject} />}
+      </Modal>
     </section>
   )
 }
