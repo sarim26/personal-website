@@ -4,17 +4,32 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Modal from './Modal'
 import mayalokImage from '../assets/mayalok.png'
+import mayalokHighlightsImage from '../assets/MayalokHighlights.png'
+import mayalokCelebsImage from '../assets/MayalokCelebs.png'
+import mayalokVideo from '../assets/MayalokVideo.mp4'
 import goFreshImage from '../assets/GoFresh.png'
+import goFreshDarkModeImage from '../assets/GofreshDarkMode.png'
+import goFreshOrdersImage from '../assets/GofreshOrders.png'
+import goFreshProductsImage from '../assets/GofreshProducts.png'
 import calleyImage from '../assets/calley.png'
 import calleyDashboardImage from '../assets/CalleyDashboard.png'
+import calleyFeaturesImage from '../assets/CalleyFeatures.png'
+import calleyDemoImage from '../assets/CalleyDemo.png'
+import calleyBillingImage from '../assets/CalleyBilling.png'
+import calleyKnowledgeBaseImage from '../assets/CalleyKnowledgeBase.png'
 
 // Register GSAP plugins
 gsap.registerPlugin(ScrollTrigger)
 
+interface MediaItem {
+  type: 'image' | 'video';
+  src: string;
+}
+
 interface Project {
   title: string;
   description: string;
-  image: string;
+  media: MediaItem[];
   link: string;
   tech: string[];
   github: string;
@@ -27,12 +42,33 @@ const Projects = () => {
   const containerRef = useRef<HTMLDivElement>(null)
   const projectsRef = useRef<HTMLDivElement>(null)
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
+  const [currentMediaIndex, setCurrentMediaIndex] = useState(0)
+
+  // Reset media index when project changes
+  useEffect(() => {
+    setCurrentMediaIndex(0)
+  }, [selectedProject])
+
+  const nextMedia = () => {
+    if (!selectedProject) return
+    setCurrentMediaIndex((prev) => (prev + 1) % selectedProject.media.length)
+  }
+
+  const prevMedia = () => {
+    if (!selectedProject) return
+    setCurrentMediaIndex((prev) => (prev - 1 + selectedProject.media.length) % selectedProject.media.length)
+  }
 
   const projects: Project[] = [
     {
       title: "DCS Decorations",
       description: "A modern e-commerce platform for luxury home decor. Built with Next.js and Shopify, featuring real-time inventory management and AR product previews.",
-      image: mayalokImage,
+      media: [
+        { type: 'image', src: mayalokImage },
+        { type: 'image', src: mayalokHighlightsImage },
+        { type: 'image', src: mayalokCelebsImage },
+        { type: 'video', src: mayalokVideo }
+      ],
       link: "https://mayalok.com",
       tech: ["React Typescript", "JavaScript", "TailwindCSS", "Node.js"],
       github: "https://github.com/sarim26/DCSDecorations.git",
@@ -43,7 +79,12 @@ const Projects = () => {
     {
       title: "Go Fresh",
       description: "Farm-to-table delivery platform connecting local farmers with consumers. Implemented real-time tracking and inventory management system.",
-      image: goFreshImage,
+      media: [
+        { type: 'image', src: goFreshImage },
+        { type: 'image', src: goFreshDarkModeImage },
+        { type: 'image', src: goFreshOrdersImage },
+        { type: 'image', src: goFreshProductsImage }
+      ],
       link: "https://gofresh.world",
       tech: ["React", "Node.js", "Google Firebase"],
       github: "https://github.com/sarim26/Go-Fresh.git",
@@ -54,7 +95,12 @@ const Projects = () => {
     {
       title: "Calley AI",
       description: "AI-powered outreach automation platform. Built with ethical scraping practices and a lightweight front-end stack. Led core architecture design.",
-      image: calleyImage,
+      media: [
+        { type: 'image', src: calleyImage },
+        { type: 'image', src: calleyFeaturesImage },
+        { type: 'image', src: calleyDemoImage },
+        
+      ],
       link: "https://calleyai.tech",
       tech: ["React", "Python", "TwailwindCSS", "JavaScript"],
       github: "https://github.com/username/calley-ai",
@@ -65,7 +111,11 @@ const Projects = () => {
     {
       title: "Calley Dashboard",
       description: "Advanced analytics dashboard for Calley AI. Features real-time data visualization, campaign tracking, and performance metrics.",
-      image: calleyDashboardImage,
+      media: [
+        { type: 'image', src: calleyDashboardImage },
+        { type: 'image', src: calleyBillingImage },
+        { type: 'image', src: calleyKnowledgeBaseImage }
+      ],
       link: "https://app.calleyai.tech",
       tech: ["React", "Python", "Firebase", "Azure OpenAI", "Typescript"],
       github: "https://github.com/username/calley-dashboard",
@@ -164,82 +214,132 @@ const Projects = () => {
     }
   }
 
-  const ProjectDetails = ({ project }: { project: Project }) => (
-    <div className="space-y-6 sm:space-y-8">
-      {/* Project Header */}
-      <div className="flex flex-col space-y-3 sm:space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold">{project.title}</h3>
-          <span className="text-sm sm:text-base opacity-70">by {project.owner}</span>
+  const ProjectDetails = ({ project }: { project: Project }) => {
+    return (
+      <div className="space-y-6 sm:space-y-8">
+        {/* Project Header */}
+        <div className="flex flex-col space-y-3 sm:space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold">{project.title}</h3>
+            <span className="text-sm sm:text-base opacity-70">by {project.owner}</span>
+          </div>
+          
+          <div className="flex flex-wrap gap-1.5 sm:gap-2">
+            {project.tech.map(tech => (
+              <span 
+                key={tech}
+                className="px-2 sm:px-3 py-1 sm:py-1.5 text-xs sm:text-sm rounded-full bg-text/10 font-medium"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* Project Media with Navigation */}
+        <div className="relative aspect-video w-full overflow-hidden rounded-lg sm:rounded-xl group">
+          {project.media[currentMediaIndex].type === 'video' ? (
+            <video 
+              src={project.media[currentMediaIndex].src}
+              controls
+              className="w-full h-full object-cover object-top"
+            />
+          ) : (
+            <img 
+              src={project.media[currentMediaIndex].src}
+              alt={`${project.title} - Media ${currentMediaIndex + 1}`}
+              className="w-full h-full object-cover object-top transition-transform duration-500"
+            />
+          )}
+          
+          {/* Navigation Controls */}
+          {project.media.length > 1 && (
+            <>
+              {/* Navigation Buttons */}
+              <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-between px-2 sm:px-4">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    prevMedia();
+                  }}
+                  className="p-2 rounded-full bg-text/80 text-bg hover:bg-text transition-colors transform hover:scale-105 opacity-0 group-hover:opacity-100 transition-all duration-200"
+                >
+                  <svg className="w-4 h-4 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    nextMedia();
+                  }}
+                  className="p-2 rounded-full bg-text/80 text-bg hover:bg-text transition-colors transform hover:scale-105 opacity-0 group-hover:opacity-100 transition-all duration-200"
+                >
+                  <svg className="w-4 h-4 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+
+              {/* Media Counter */}
+              <div className="absolute bottom-2 right-2 px-2 py-1 rounded-full bg-text/80 text-bg text-xs sm:text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                {currentMediaIndex + 1} / {project.media.length}
+              </div>
+            </>
+          )}
         </div>
         
-        <div className="flex flex-wrap gap-1.5 sm:gap-2">
-          {project.tech.map(tech => (
-            <span 
-              key={tech}
-              className="px-2 sm:px-3 py-1 sm:py-1.5 text-xs sm:text-sm rounded-full bg-text/10 font-medium"
-            >
-              {tech}
-            </span>
-          ))}
+        {/* Project Description */}
+        <div className="space-y-4 sm:space-y-6">
+          <p className="text-base sm:text-lg md:text-xl opacity-90 leading-relaxed">
+            {project.description}
+          </p>
+
+          <div className="prose prose-sm sm:prose-base md:prose-lg max-w-none text-text/80">
+            {project.details?.split('\n').map((paragraph, index) => (
+              paragraph.startsWith('-') ? (
+                <ul key={index} className="list-disc pl-4 my-2">
+                  <li className="text-sm sm:text-base md:text-lg">{paragraph.substring(2)}</li>
+                </ul>
+              ) : (
+                paragraph && <p key={index} className="text-sm sm:text-base md:text-lg my-3 sm:my-4">{paragraph}</p>
+              )
+            ))}
+          </div>
+        </div>
+
+        {/* Project Links */}
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-2 sm:pt-4">
+          <a 
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-lg bg-text text-bg text-sm sm:text-base font-medium hover:bg-text/90 transition-colors"
+          >
+            <svg className="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+            </svg>
+            View on GitHub
+          </a>
+          <a 
+            href={project.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-lg bg-text/10 text-text text-sm sm:text-base font-medium hover:bg-text/20 transition-colors"
+          >
+            <svg className="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+            </svg>
+            Visit Live Site
+          </a>
         </div>
       </div>
-
-      {/* Project Image */}
-      <div className="aspect-video w-full overflow-hidden rounded-lg sm:rounded-xl">
-        <img 
-          src={project.image} 
-          alt={project.title}
-          className="w-full h-full object-cover object-top"
-        />
-      </div>
-      
-      {/* Project Description */}
-      <div className="space-y-4 sm:space-y-6">
-        <p className="text-base sm:text-lg md:text-xl opacity-90 leading-relaxed">
-          {project.description}
-        </p>
-
-        <div className="prose prose-sm sm:prose-base md:prose-lg max-w-none text-text/80">
-          {project.details?.split('\n').map((paragraph, index) => (
-            paragraph.startsWith('-') ? (
-              <ul key={index} className="list-disc pl-4 my-2">
-                <li className="text-sm sm:text-base md:text-lg">{paragraph.substring(2)}</li>
-              </ul>
-            ) : (
-              paragraph && <p key={index} className="text-sm sm:text-base md:text-lg my-3 sm:my-4">{paragraph}</p>
-            )
-          ))}
-        </div>
-      </div>
-
-      {/* Project Links */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-2 sm:pt-4">
-        <a 
-          href={project.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-lg bg-text text-bg text-sm sm:text-base font-medium hover:bg-text/90 transition-colors"
-        >
-          <svg className="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-          </svg>
-          View on GitHub
-        </a>
-        <a 
-          href={project.link}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-lg bg-text/10 text-text text-sm sm:text-base font-medium hover:bg-text/20 transition-colors"
-        >
-          <svg className="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-          </svg>
-          Visit Live Site
-        </a>
-      </div>
-    </div>
-  )
+    );
+  };
 
   return (
     <section 
@@ -283,11 +383,22 @@ const Projects = () => {
             <div className="relative w-full h-full p-4 sm:p-6 md:p-8 flex flex-col">
               {/* Project Image */}
               <div className="w-full h-[50%] sm:h-[55%] md:h-[60%] mb-4 sm:mb-6 md:mb-8 overflow-hidden rounded-lg">
-                <img 
-                  src={project.image} 
-                  alt={project.title}
-                  className="w-full h-full object-cover object-top transform group-hover:scale-105 transition-transform duration-700"
-                />
+                {project.media[0].type === 'video' ? (
+                  <video 
+                    src={project.media[0].src}
+                    muted
+                    loop
+                    autoPlay
+                    playsInline
+                    className="w-full h-full object-cover object-top"
+                  />
+                ) : (
+                  <img 
+                    src={project.media[0].src}
+                    alt={project.title}
+                    className="w-full h-full object-cover object-top transform group-hover:scale-105 transition-transform duration-700"
+                  />
+                )}
               </div>
 
               {/* Project Info */}
@@ -330,7 +441,10 @@ const Projects = () => {
       {/* Project Details Modal */}
       <Modal
         isOpen={!!selectedProject}
-        onClose={() => setSelectedProject(null)}
+        onClose={() => {
+          setSelectedProject(null);
+          setCurrentMediaIndex(0);
+        }}
       >
         {selectedProject && <ProjectDetails project={selectedProject} />}
       </Modal>
