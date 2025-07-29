@@ -29,9 +29,9 @@ const About = () => {
       scrollTrigger: {
         trigger: section,
         start: "top top",
-        end: "+=100%",
+        end: "+=150%", // Increased from 100% to make the section last longer
         pin: true,
-        scrub: true,
+        scrub: 0.8, // Increased from default for smoother, slightly slower scrolling
       }
     })
 
@@ -122,22 +122,15 @@ const About = () => {
                 className="relative font-orbitron text-[clamp(2rem,5vw,5rem)] leading-[1.1] font-bold"
               >
                 <div className="mb-4 relative">
-                  <div className="absolute inset-0 gradient-to-r from-black to-gray-100 rounded-lg -z-10"></div>
-                  <span className="text-text">I create be</span>
-                  <span className="text-bg">autiful</span>
+                  <span className="text-text">I create </span>
+                  <span className="bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent">beautiful</span>
                 </div>
                 <div className="mb-4 relative">
-                  <div className="absolute inset-0 gradient-to-r from-bg to-gray-100 rounded-lg -z-10"></div>
-                  <span className="text-text">experie</span>
-                  <span className="text-bg">nces that</span>
+                  <span className="text-text">experiences that delight</span>
                 </div>
                 <div className="mb-4">
-                  <span className="text-text">delight</span>
-                </div>
-                <div className="relative">
-                  <div className="absolute inset-0 gradient-to-r from-bg to-text rounded-lg -z-10"></div>
-                  <span className="text-text">and engag</span>
-                  <span className="text-bg">e users</span>
+                  <span className="text-text">and </span>
+                  <span className="bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent"> engage users</span>
                 </div>
               </h2>
             </div>
@@ -146,7 +139,7 @@ const About = () => {
             <button
               ref={buttonRef}
               onClick={() => setIsModalOpen(true)}
-              className="absolute bottom-16 left-8 xs:left-12 sm:left-16 px-6 py-3 bg-text text-bg rounded-full font-space text-lg hover:bg-text/90 transition-colors"
+              className="absolute bottom-16 left-8 xs:left-12 sm:left-16 px-6 py-3 bg-gradient-to-r from-accent-orange-dark to-accent-orange-light text-white rounded-full font-space text-lg hover:from-accent-orange-light hover:to-accent-orange-dark transition-colors shadow-lg"
             >
               Know more about me
             </button>
@@ -169,10 +162,10 @@ const About = () => {
 
           {/* Interests & Skills */}
           <div className="mt-6">
-            <h4 className="font-orbitron text-lg font-semibold text-text mb-3">What I Love</h4>
+            <h4 className="font-orbitron text-lg font-semibold text-accent-orange mb-3">What I Love</h4>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <h5 className="font-space font-medium text-text mb-2">Interests</h5>
+                <h5 className="font-space font-medium text-accent-orange mb-2">Interests</h5>
                 <ul className="space-y-1.5 text-text/70 text-sm">
                   <li className="flex items-center gap-2">
                     <span>🎸</span> Guitar & Music Production
@@ -189,7 +182,7 @@ const About = () => {
                 </ul>
               </div>
               <div>
-                <h5 className="font-space font-medium text-text mb-2">Tech Stack</h5>
+                <h5 className="font-space font-medium text-accent-orange mb-2">Tech Stack</h5>
                 <ul className="space-y-1.5 text-text/70 text-sm">
                   <li className="flex items-center gap-2">
                     <span>⚛️</span> React & Next.js
@@ -210,7 +203,7 @@ const About = () => {
 
           {/* Social Links */}
           <div className="mt-6 pt-4 border-t border-text/10">
-            <h4 className="font-orbitron text-lg font-semibold text-text mb-3">Connect With Me</h4>
+            <h4 className="font-orbitron text-lg font-semibold text-accent-orange mb-3">Connect With Me</h4>
             <div className="flex items-center gap-3">
               <a 
                 href="https://github.com/sarim26" 

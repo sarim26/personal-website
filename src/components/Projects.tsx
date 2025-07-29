@@ -220,7 +220,7 @@ const Projects = () => {
         {/* Project Header */}
         <div className="flex flex-col space-y-3 sm:space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-            <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold">{project.title}</h3>
+            <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black">{project.title}</h3>
             <span className="text-sm sm:text-base opacity-70">by {project.owner}</span>
           </div>
           
@@ -354,8 +354,7 @@ const Projects = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
             viewport={{ once: true }}
-            className="text-[2.5rem] sm:text-[3.5rem] md:text-[5.5rem] leading-[1.1] tracking-tight font-bold text-bg"
-          >
+            className="text-[2.5rem] sm:text-[3.5rem] md:text-[5.5rem] leading-[1.1] tracking-tight font-bold text-bg">
             Show<br />
             not tell
           </motion.h2>
@@ -404,7 +403,7 @@ const Projects = () => {
               {/* Project Info */}
               <div className="flex-1 flex flex-col justify-between">
                 <div>
-                  <h3 className="text-xl sm:text-2xl md:text-[2.5rem] font-bold mb-2 sm:mb-3 md:mb-4">
+                  <h3 className="text-xl sm:text-2xl md:text-[2.5rem] font-bold mb-2 sm:mb-3 md:mb-4 text-black">
                     {project.title}
                   </h3>
                   <p className="text-sm sm:text-base opacity-80 mb-4 line-clamp-3">

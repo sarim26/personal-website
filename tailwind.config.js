@@ -18,10 +18,22 @@ export default {
       colors: {
         'bg': '#FAFAFA',
         'text': '#111111',
+        'primary': {
+          DEFAULT: '#2D3436',
+          light: '#636E72'
+        },
+        'secondary': {
+          DEFAULT: '#00B894',
+          light: '#00CEC9'
+        },
         'accent': {
-          'primary': '#AEE6E6',
-          'secondary': '#FDDCDC',
-          'hover': '#D8D5F0',
+          'primary': '#6C5CE7',
+          'secondary': '#A29BFE',
+          'hover': '#81ECEC',
+          'orange': '#F59E42',
+          'red': '#EF4444',
+          'orange-dark': '#FF7A1A',
+          'orange-light': '#FFB347',
         },
         'divider': '#E5E5E5',
       },
@@ -43,6 +55,7 @@ export default {
         'rotate-slow': 'rotate 15s linear infinite',
         'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
         'wave': 'wave 8s linear infinite',
+        'gradient-x': 'gradient-x 3s linear infinite',
       },
       keyframes: {
         float: {
@@ -82,6 +95,10 @@ export default {
           '0%': { transform: 'translateX(0) translateY(0)' },
           '50%': { transform: 'translateX(-25%) translateY(2%)' },
           '100%': { transform: 'translateX(0) translateY(0)' },
+        },
+        'gradient-x': {
+          '0%, 100%': { 'background-position': '0% 50%' },
+          '50%': { 'background-position': '100% 50%' },
         },
       },
       backgroundImage: {

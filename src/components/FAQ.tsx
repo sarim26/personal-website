@@ -39,7 +39,7 @@ const FAQ = () => {
       <div className="max-w-[90rem] mx-auto px-4 xs:px-6 sm:px-8">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-[clamp(2rem,5vw,4rem)] font-bold text-white/90 mb-3 sm:mb-4">
-            Frequently asked questions
+            Frequently asked <span className="bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent">questions</span>
           </h2>
           <p className="text-white/60 text-base sm:text-lg mb-8 sm:mb-12">
             Everything you need to know about our services and process.
@@ -84,7 +84,7 @@ const FAQ = () => {
               onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
               className="bg-white text-black px-6 sm:px-8 py-2.5 sm:py-3 rounded-lg font-medium hover:bg-white/90 transition-all font-space relative overflow-hidden group text-sm sm:text-base"
             >
-              <span className="relative z-10">Ready to start?</span>
+              <span className="relative z-10 bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent">Ready to start?</span>
               <div className="absolute inset-0 bg-black/5 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
             </button>
           </div>

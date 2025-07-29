@@ -76,26 +76,24 @@ const Hero = () => {
           className="text-[clamp(2.5rem,8vw,5.5rem)] leading-[1.1] font-bold text-text mb-8"
         >
           <div className="overflow-hidden">
-            <span className="block">I craft digital</span>
+            <span className="block">I craft <span className="bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent">digital</span></span>
           </div>
           <div className="overflow-hidden">
             <span className="block">experiences that</span>
           </div>
           <div className="overflow-hidden">
-            <span className="block">make an impact.</span>
+            <span className="block">make an <span className="bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent">impact.</span></span>
           </div>
         </h1>
 
         {/* Animated Tagline */}
         <div className="mb-20">
           <h3 className="text-2xl font-bold text-text mb-4 flex items-center">
-            <span className="animate-pulse-slow">⚡</span>
-            <span className="ml-3">Full-stack Developer & AI Enthusiast</span>
+            <span className="animate-pulse-slow bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent">⚡</span>
+            <span className="ml-3">Full-stack Developer & <span className="bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent">AI</span> Enthusiast</span>
           </h3>
           <p className="text-lg text-text/60 max-w-3xl">
-            I build fast, elegant web products while documenting the journey. Focused on creating 
-            intuitive digital experiences that engage users and help businesses grow. Currently exploring 
-            the intersection of AI and web development.
+            I build <span className="bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent">fast, elegant</span> web products while documenting the journey. Focused on creating intuitive digital experiences that engage users and help businesses grow. Currently exploring the intersection of <span className="bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent">AI</span> and web development.
           </p>
         </div>
 
@@ -105,40 +103,25 @@ const Hero = () => {
           className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4 text-center md:text-left"
         >
           <div>
-            <h3 className="stat-number text-[2.5rem] font-bold bg-gradient-to-r from-text via-accent-primary to-text bg-[length:200%_100%] bg-clip-text text-transparent mb-2">Student</h3>
+            <h3 className="stat-number text-[2.5rem] font-bold bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent mb-2 animate-gradient-x">Student</h3>
             <p className="text-sm text-text/60">Developer & Designer</p>
           </div>
           <div>
-            <h3 className="stat-number text-[2.5rem] font-bold bg-gradient-to-r from-text via-accent-secondary to-text bg-[length:200%_100%] bg-clip-text text-transparent mb-2">A.I.</h3>
+            <h3 className="stat-number text-[2.5rem] font-bold bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent mb-2 animate-gradient-x">A.I.</h3>
             <p className="text-sm text-text/60">Startup Founder</p>
           </div>
           <div>
-            <h3 className="stat-number text-[2.5rem] font-bold bg-gradient-to-r from-text via-accent-hover to-text bg-[length:200%_100%] bg-clip-text text-transparent mb-2">50+</h3>
+            <h3 className="stat-number text-[2.5rem] font-bold bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent mb-2 animate-gradient-x">50+</h3>
             <p className="text-sm text-text/60">Projects Shipped</p>
           </div>
           <div>
-            <h3 className="stat-number text-[2.5rem] font-bold bg-gradient-to-r from-text via-text/80 to-text bg-[length:200%_100%] bg-clip-text text-transparent mb-2">Global</h3>
+            <h3 className="stat-number text-[2.5rem] font-bold bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent mb-2 animate-gradient-x">Global</h3>
             <p className="text-sm text-text/60">Client & User Reach</p>
           </div>
         </div>
 
         {/* Navigation Buttons - Positioned at bottom */}
-        <div className="absolute bottom-12 left-4 xs:left-6 sm:left-8 right-4 xs:right-6 sm:right-8">
-          <div className="max-w-[90rem] mx-auto flex justify-between items-center">
-            <a 
-              href="#contact"
-              className="group relative flex items-center space-x-2 text-text transition-colors duration-300"
-            >
-              <div className="absolute inset-0 bg-text/0 group-hover:bg-text transition-colors duration-300"></div>
-            </a>
-            <a 
-              href="#work"
-              className="group relative flex items-center space-x-2 text-text transition-colors duration-300"
-            >
-              <div className="absolute inset-0 bg-text/0 group-hover:bg-text transition-colors duration-300"></div>
-            </a>
-          </div>
-        </div>
+        {/* Removed the CTA button and divider */}
       </div>
     </section>
   )

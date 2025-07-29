@@ -122,7 +122,13 @@ const Navbar = () => {
                 <button 
                   key={id}
                   onClick={() => scrollToSection(id)}
-                  className={`transition-colors font-space ${getNavItemColor(id)}`}
+                  className={`font-space text-sm sm:text-base transition-colors ${
+                    activeSection === id
+                      ? 'bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent font-bold'
+                      : navTextColor === 'black'
+                      ? 'text-black hover:text-black/80'
+                      : 'text-white hover:text-white/80'
+                  }`}
                 >
                   {label}
                 </button>

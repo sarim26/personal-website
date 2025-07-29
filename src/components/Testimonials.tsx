@@ -153,7 +153,7 @@ const Testimonials = () => {
       {testimonials.map((testimonial, index) => (
         <div 
           key={testimonial.name}
-          className={`panel min-h-screen w-full ${testimonial.bgColor} relative flex items-center justify-center py-12 sm:py-16 md:py-20`}
+          className={`panel min-h-screen w-full bg-white relative flex items-center justify-center py-12 sm:py-16 md:py-20 border-t-4 border-accent-orange`}
         >
           <div className="max-w-[90rem] mx-auto px-4 xs:px-6 sm:px-8">            
             {/* Profile */}
@@ -170,7 +170,7 @@ const Testimonials = () => {
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
               </button>
               <div>
-                <h3 className={`text-sm sm:text-base font-bold ${testimonial.textColor}/80`}>{testimonial.name}</h3>
+                <h3 className={`text-sm sm:text-base font-bold ${testimonial.bgColor === 'bg-black' ? 'text-white' : 'bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent'}`}>{testimonial.name}</h3>
                 <p className={`text-sm sm:text-base ${testimonial.textColor}/60`}>{testimonial.role}</p>
               </div>
             </div>
