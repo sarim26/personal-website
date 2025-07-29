@@ -78,6 +78,7 @@ const Navbar = () => {
   };
 
   const getBrandTextColor = () => {
+    if (activeSection === 'hero') return 'bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent font-bold';
     if (activeSection === 'about') return 'text-black hover:text-black/80';
     return navTextColor === 'black' ? 'text-black hover:text-black/80' : 'text-white hover:text-white/80';
   };

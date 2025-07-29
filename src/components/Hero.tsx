@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useLayoutEffect } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
@@ -11,7 +11,7 @@ const Hero = () => {
   const headingRef = useRef<HTMLHeadingElement>(null)
   const statsRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     // Initialize smooth scroll
     const lenis = new Lenis({
       duration: 1.2,
@@ -24,39 +24,38 @@ const Hero = () => {
       lenis.raf(time)
       requestAnimationFrame(raf)
     }
-
     requestAnimationFrame(raf)
 
-    // GSAP Animations
-    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
-
-    tl.fromTo(
-      '.hero-mask',
-      { scaleY: 1 },
-      { scaleY: 0, duration: 1.5, transformOrigin: 'top' }
-    )
-    .fromTo(
-      headingRef.current?.children || [],
-      { y: 100, opacity: 0 },
-      { y: 0, opacity: 1, duration: 1, stagger: 0.2 },
-      '-=0.5'
-    )
-    .fromTo(
-      statsRef.current?.children || [],
-      { y: 50, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.8, stagger: 0.1 },
-      '-=0.5'
-    )
-
-    // Subtle number animation
-    gsap.to('.stat-number', {
-      backgroundPositionX: '200%',
-      duration: 8,
-      ease: 'none',
-      repeat: -1
-    })
+    // GSAP Animations with context
+    let ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
+      tl.fromTo(
+        '.hero-mask',
+        { scaleY: 1 },
+        { scaleY: 0, duration: 1.5, transformOrigin: 'top' }
+      )
+      .fromTo(
+        headingRef.current?.children || [],
+        { y: 100, opacity: 0 },
+        { y: 0, opacity: 1, duration: 1, stagger: 0.2 },
+        '-=0.5'
+      )
+      .fromTo(
+        statsRef.current?.children || [],
+        { y: 50, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.8, stagger: 0.1 },
+        '-=0.5'
+      )
+      gsap.to('.stat-number', {
+        backgroundPositionX: '200%',
+        duration: 8,
+        ease: 'none',
+        repeat: -1
+      })
+    }, containerRef)
 
     return () => {
+      ctx.revert()
       lenis.destroy()
     }
   }, [])

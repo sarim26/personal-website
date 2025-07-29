@@ -29,9 +29,9 @@ const About = () => {
       scrollTrigger: {
         trigger: section,
         start: "top top",
-        end: "+=150%", // Increased from 100% to make the section last longer
+        end: "+=100%",
         pin: true,
-        scrub: 0.8, // Increased from default for smoother, slightly slower scrolling
+        scrub: 0.5,
       }
     })
 
