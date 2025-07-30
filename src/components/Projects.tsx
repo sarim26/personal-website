@@ -50,17 +50,23 @@ const Projects = () => {
 
   return (
     <section 
-      className="relative w-full min-h-screen bg-white overflow-hidden"
+      className="relative w-full min-h-screen bg-gradient-to-br from-black via-gray-900 to-black overflow-hidden"
       id="projects"
     >
+      {/* Background decoration for visual consistency with FAQ */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute top-1/4 left-1/4 w-48 h-48 bg-orange-gradient-soft rounded-full opacity-10"></div>
+        <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-orange-gradient-soft rounded-full opacity-10"></div>
+      </div>
+
       {/* MODERN HEADER */}
-      <div className="relative py-20 px-8">
+      <div className="relative py-20 px-8 z-10">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-[clamp(3rem,6vw,6rem)] font-bold font-orbitron leading-[0.9] mb-6 text-black">
+            <h2 className="text-[clamp(3rem,6vw,6rem)] font-bold font-orbitron leading-[0.9] mb-6 text-white">
               Selected <span className="bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent">Work</span>
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto font-space leading-relaxed">
+            <p className="text-xl text-white/60 max-w-3xl mx-auto font-space leading-relaxed">
               Crafting digital experiences that drive innovation and deliver exceptional results.
             </p>
           </div>
@@ -68,7 +74,7 @@ const Projects = () => {
       </div>
 
       {/* ULTRA RESPONSIVE PROJECTS GRID */}
-      <div className="max-w-[95rem] mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16 lg:pb-20">
+      <div className="max-w-[95rem] mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16 lg:pb-20 relative z-10">
         <div className="space-y-16 sm:space-y-20 lg:space-y-32">
           {projects.map((project, index) => (
             <motion.div
@@ -77,7 +83,7 @@ const Projects = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
               viewport={{ once: false, margin: "-10%" }}
-              className={`flex flex-col ${index % 2 === 1 ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-center gap-8 sm:gap-12 lg:gap-16`}
+              className={`flex flex-col ${index % 2 === 1 ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-center gap-8 sm:gap-12 lg:gap-16 bg-white/5 backdrop-blur-sm rounded-3xl border border-white/10 p-6 sm:p-8 lg:p-12 hover:bg-white/[0.07] transition-all duration-500`}
             >
               {/* PROJECT IMAGE */}
               <div className="flex-1 relative group">
@@ -113,15 +119,15 @@ const Projects = () => {
                     <span className="px-3 py-1 bg-orange-gradient-soft text-accent-orange-dark rounded-full font-space font-medium">
                       {project.category}
                     </span>
-                    <span className="text-gray-500 font-space">{project.year}</span>
+                    <span className="text-white/60 font-space">{project.year}</span>
                   </div>
                   
-                  <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold font-orbitron text-black leading-tight">
+                  <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold font-orbitron text-white leading-tight">
                     {project.title}
                   </h3>
                 </div>
 
-                <p className="text-base sm:text-lg text-gray-600 font-space leading-relaxed max-w-xl">
+                <p className="text-base sm:text-lg text-white/70 font-space leading-relaxed max-w-xl">
                   {project.description}
                 </p>
 
@@ -129,7 +135,7 @@ const Projects = () => {
                   {project.tech.map(tech => (
                     <span 
                       key={tech}
-                      className="px-4 py-2 bg-gray-100 text-gray-700 rounded-full text-sm font-space font-medium hover:bg-gray-200 transition-colors"
+                      className="px-4 py-2 bg-white/10 text-white/80 rounded-full text-sm font-space font-medium hover:bg-white/20 transition-colors border border-white/20"
                     >
                       {tech}
                     </span>
@@ -141,7 +147,7 @@ const Projects = () => {
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-3 px-6 py-3 bg-black text-white rounded-full font-space font-medium hover:bg-gray-800 transition-all duration-300 group"
+                    className="inline-flex items-center gap-3 px-6 py-3 bg-orange-gradient text-white rounded-full font-space font-medium hover:shadow-lg hover:shadow-orange/25 transition-all duration-300 group"
                   >
                     <span>View Project</span>
                     <svg className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">

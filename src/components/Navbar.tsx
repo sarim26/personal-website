@@ -7,59 +7,77 @@ const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
+    let ticking = false;
+    let lastActiveSection = '';
+
     const handleScroll = () => {
-      // Handle scroll transparency
-      if (window.scrollY > 0) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          // Handle scroll transparency
+          setIsScrolled(window.scrollY > 0);
 
-      // Check which section is currently in view
-      const sections = ['hero', 'about', 'projects', 'testimonials', 'faq', 'contact'];
-      let currentSection = sections[0];
-      let maxVisibility = 0;
+          // Check which section is currently in view with better logic
+          const sections = ['hero', 'about', 'projects', 'testimonials', 'faq', 'contact'];
+          let currentSection = sections[0];
+          let bestScore = -1;
 
-      sections.forEach(sectionId => {
-        const element = document.getElementById(sectionId);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          const visibility = Math.min(Math.max(0, rect.bottom), window.innerHeight) - 
-                           Math.max(0, rect.top);
-          if (visibility > maxVisibility) {
-            maxVisibility = visibility;
-            currentSection = sectionId;
+          sections.forEach(sectionId => {
+            const element = document.getElementById(sectionId);
+            if (element) {
+              const rect = element.getBoundingClientRect();
+              const centerY = window.innerHeight / 2;
+              
+              // Calculate how close the section center is to viewport center
+              const sectionCenter = rect.top + rect.height / 2;
+              const distance = Math.abs(sectionCenter - centerY);
+              
+              // Also check if section is actually visible
+              const visibility = Math.min(Math.max(0, rect.bottom), window.innerHeight) - 
+                               Math.max(0, rect.top);
+              
+              // Prefer sections that are both visible and close to center
+              const score = visibility > 50 ? (window.innerHeight - distance) : 0;
+              
+              if (score > bestScore) {
+                bestScore = score;
+                currentSection = sectionId;
+              }
+            }
+          });
+
+          // Only update if there's actually a change to prevent flickering
+          if (currentSection !== lastActiveSection) {
+            setActiveSection(currentSection);
+            lastActiveSection = currentSection;
+
+            // Set text color based on current section - simplified logic
+            const darkSections = ['about', 'projects', 'faq'];
+            const newTextColor: 'black' | 'white' = darkSections.includes(currentSection) ? 'white' : 'black';
+            
+            // Set text color based on current section
+            if (currentSection === 'testimonials') {
+              // Special handling for testimonials - check which panel is visible
+              const testimonialElements = document.querySelectorAll('.panel');
+              let testimonialTextColor: 'black' | 'white' = 'white';
+              testimonialElements.forEach((element) => {
+                const rect = element.getBoundingClientRect();
+                if (rect.top <= 100 && rect.bottom >= 100) {
+                  testimonialTextColor = element.classList.contains('bg-white') ? 'black' : 'white';
+                }
+              });
+              setNavTextColor(testimonialTextColor);
+            } else {
+              setNavTextColor(newTextColor);
+            }
           }
-        }
-      });
 
-      setActiveSection(currentSection);
-
-      // Set text color based on current section
-      if (currentSection === 'hero') {
-        setNavTextColor('black');
-      } else if (currentSection === 'about') {
-        // Only brand name is black, rest is white
-        setNavTextColor('white');
-      } else if (currentSection === 'projects') {
-        setNavTextColor('white');
-      } else if (currentSection === 'testimonials') {
-        // Check which testimonial panel is visible
-        const testimonialElements = document.querySelectorAll('.panel');
-        testimonialElements.forEach((element) => {
-          const rect = element.getBoundingClientRect();
-          if (rect.top <= 100 && rect.bottom >= 100) {
-            setNavTextColor(element.classList.contains('bg-white') ? 'black' : 'white');
-          }
+          ticking = false;
         });
-      } else if (currentSection === 'faq') {
-        setNavTextColor('white');
-      } else if (currentSection === 'contact') {
-        setNavTextColor('black');
+        ticking = true;
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll(); // Initial check
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -115,15 +133,42 @@ const Navbar = () => {
                 <button 
                   key={id}
                   onClick={() => scrollToSection(id)}
-                  className={`font-space text-sm sm:text-base transition-all duration-300 px-3 py-2 rounded-lg ${
-                    activeSection === id
-                      ? 'bg-orange-gradient-soft border border-accent-orange-dark/30'
-                      : navTextColor === 'black'
-                      ? 'text-black hover:text-black/80 hover:bg-black/5'
-                      : 'text-white hover:text-white/80 hover:bg-white/10'
+                  className={`font-space text-sm sm:text-base relative px-3 py-2 rounded-lg group ${
+                    navTextColor === 'black'
+                      ? 'text-black hover:text-black/80'
+                      : 'text-white hover:text-white/80'
                   }`}
+                  style={{
+                    transition: 'all 0.3s ease-in-out'
+                  }}
                 >
-                  <span className={activeSection === id ? 'bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent font-bold' : ''}>
+                  {/* Background layer with transition */}
+                  <div 
+                    className={`absolute inset-0 rounded-lg transition-opacity duration-300 ${
+                      activeSection === id 
+                        ? 'opacity-100' 
+                        : 'opacity-0 group-hover:opacity-20'
+                    }`}
+                    style={{
+                      background: 'linear-gradient(to right, var(--accent-orange-dark), var(--accent-orange-light))',
+                    }}
+                  ></div>
+                  
+                  {/* Border layer */}
+                  <div 
+                    className={`absolute inset-0 rounded-lg border transition-opacity duration-300 ${
+                      activeSection === id 
+                        ? 'opacity-30 border-accent-orange-dark' 
+                        : 'opacity-0 border-current group-hover:opacity-10'
+                    }`}
+                  ></div>
+
+                  {/* Text layer */}
+                  <span className={`relative z-10 ${
+                    activeSection === id 
+                      ? 'bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent font-bold' 
+                      : ''
+                  }`}>
                     {label}
                   </span>
                 </button>
