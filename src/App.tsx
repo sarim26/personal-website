@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useEffect } from 'react'
 import Lenis from '@studio-freight/lenis'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -10,14 +10,16 @@ import Contact from './components/Contact'
 
 function App() {
   useEffect(() => {
+    // OPTION 1: BLAZING FAST - No Lenis, pure native scrolling
+    document.documentElement.style.scrollBehavior = 'smooth'
+    
+    // OPTION 2: If you want Lenis back later, uncomment below and comment above
+    /*
     const lenis = new Lenis({
-      duration: 0.8, // Reduced from default 1.2 for faster scrolling
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 1.5, // Increased from 1 for more sensitive scrolling
-      touchMultiplier: 2,
+      duration: 0.2, // Super fast
+      wheelMultiplier: 0.5, // Much more responsive
+      touchMultiplier: 0.8,
+      syncTouch: false, // Better trackpad performance
     })
 
     function raf(time: number) {
@@ -30,6 +32,7 @@ function App() {
     return () => {
       lenis.destroy()
     }
+    */
   }, [])
 
   return (

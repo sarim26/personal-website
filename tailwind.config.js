@@ -17,7 +17,11 @@ export default {
       },
       colors: {
         'bg': '#FAFAFA',
+        'bg-secondary': '#F8F9FA',
+        'bg-tertiary': '#FFFFFF',
         'text': '#111111',
+        'text-secondary': '#6B7280',
+        'text-muted': '#9CA3AF',
         'primary': {
           DEFAULT: '#2D3436',
           light: '#636E72'
@@ -36,6 +40,10 @@ export default {
           'orange-light': '#FFB347',
         },
         'divider': '#E5E5E5',
+        'border': '#E5E7EB',
+        'border-light': '#F3F4F6',
+        'shadow': 'rgba(0, 0, 0, 0.1)',
+        'shadow-light': 'rgba(0, 0, 0, 0.05)',
       },
       fontFamily: {
         orbitron: ['Orbitron', 'sans-serif'],
@@ -104,6 +112,16 @@ export default {
       backgroundImage: {
         'hero-gradient': 'linear-gradient(135deg, #FAFAFA, #AEE6E6)',
         'section-gradient': 'linear-gradient(180deg, #FAFAFA, #FDDCDC)',
+        'card-gradient': 'linear-gradient(145deg, #FFFFFF, #F8F9FA)',
+        'orange-gradient': 'linear-gradient(135deg, #FF7A1A, #FFB347)',
+        'orange-gradient-soft': 'linear-gradient(135deg, rgba(255, 122, 26, 0.1), rgba(255, 179, 71, 0.1))',
+      },
+      boxShadow: {
+        'soft': '0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04)',
+        'medium': '0 4px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 30px -5px rgba(0, 0, 0, 0.05)',
+        'large': '0 10px 50px -12px rgba(0, 0, 0, 0.15)',
+        'orange': '0 4px 25px -5px rgba(255, 122, 26, 0.3)',
+        'orange-soft': '0 2px 15px -3px rgba(255, 122, 26, 0.1)',
       },
     },
   },

@@ -35,58 +35,88 @@ const FAQ = () => {
   ];
 
   return (
-    <div id="faq" className="min-h-screen w-full bg-black relative flex items-center justify-center py-12 sm:py-16 md:py-20">
-      <div className="max-w-[90rem] mx-auto px-4 xs:px-6 sm:px-8">
+    <div id="faq" className="min-h-screen w-full bg-gradient-to-br from-black via-gray-900 to-black relative flex items-center justify-center py-12 sm:py-16 md:py-20">
+      {/* Simplified background decoration for performance */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute top-1/4 left-1/4 w-48 h-48 bg-orange-gradient-soft rounded-full opacity-10"></div>
+        <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-orange-gradient-soft rounded-full opacity-10"></div>
+      </div>
+      
+      <div className="max-w-[90rem] mx-auto px-4 xs:px-6 sm:px-8 relative z-10">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-[clamp(2rem,5vw,4rem)] font-bold text-white/90 mb-3 sm:mb-4">
-            Frequently asked <span className="bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent">questions</span>
-          </h2>
-          <p className="text-white/60 text-base sm:text-lg mb-8 sm:mb-12">
-            Everything you need to know about our services and process.
-          </p>
+          {/* Enhanced header */}
+          <div className="text-center mb-16">
+            <h2 className="text-[clamp(2.5rem,5vw,4rem)] font-bold text-white mb-6 font-orbitron">
+              Frequently asked <span className="bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent">questions</span>
+            </h2>
+            <p className="text-white/60 text-xl max-w-2xl mx-auto font-space">
+              Everything you need to know about working with me and my development process.
+            </p>
+          </div>
 
-          <div className="space-y-4 sm:space-y-6">
+          {/* Enhanced FAQ Items */}
+          <div className="space-y-6">
             {faqs.map((faq, index) => (
               <div 
                 key={index}
-                className="border-b border-white/10 pb-4 sm:pb-6"
+                className="bg-white/5 backdrop-blur-sm rounded-xl border border-white/10 p-6 hover:bg-white/[0.07] transition-all duration-300"
               >
                 <button
                   onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                  className="w-full flex justify-between items-start sm:items-center group"
+                  className="w-full flex justify-between items-start group"
                 >
-                  <span className="text-lg sm:text-xl font-medium text-white/80 text-left group-hover:text-white transition-colors pr-4">
+                  <span className="text-lg sm:text-xl font-semibold text-white text-left group-hover:text-accent-orange-light transition-colors pr-4 font-space">
                     {faq.question}
                   </span>
-                  <span className={`ml-2 sm:ml-4 flex-shrink-0 mt-1 sm:mt-0 transition-transform duration-300 ${openIndex === index ? 'rotate-180' : ''}`}>
-                    <svg className="w-5 h-5 sm:w-6 sm:h-6 text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <span className={`ml-4 flex-shrink-0 transition-all duration-300 ${openIndex === index ? 'rotate-180 text-accent-orange-light' : 'text-white/60'}`}>
+                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                     </svg>
                   </span>
                 </button>
                 {openIndex === index && (
-                  <div className="mt-3 sm:mt-4 text-white/60 text-base sm:text-lg">
-                    {faq.answer}
+                  <div className="mt-4 pt-4 border-t border-white/10">
+                    <p className="text-white/70 text-lg leading-relaxed font-space">
+                      {faq.answer}
+                    </p>
                   </div>
                 )}
               </div>
             ))}
           </div>
 
-          <div className="mt-8 sm:mt-12 text-center">
-            <h3 className="text-xl sm:text-2xl font-bold text-white/90 mb-3 sm:mb-4">
-              Still have questions?
-            </h3>
-            <p className="text-white/60 text-base sm:text-lg mb-6 sm:mb-8">
-              Can't find the answer you're looking for? Feel free to reach out.
-            </p>
-            <button
-              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-              className="bg-white text-black px-6 sm:px-8 py-2.5 sm:py-3 rounded-lg font-medium hover:bg-white/90 transition-all font-space relative overflow-hidden group text-sm sm:text-base"
-            >
-              <span className="relative z-10 bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent">Ready to start?</span>
-              <div className="absolute inset-0 bg-black/5 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
-            </button>
+          {/* Enhanced CTA Section - FIXED WHITE PATCH */}
+          <div className="mt-16 text-center">
+            <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10 shadow-large">
+              <h3 className="text-2xl sm:text-3xl font-bold text-white mb-4 font-orbitron">
+                Still have questions?
+              </h3>
+              <p className="text-white/60 text-lg mb-8 font-space max-w-md mx-auto">
+                Can't find the answer you're looking for? Let's discuss your project directly.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <button
+                  onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="group bg-orange-gradient text-white px-8 py-4 rounded-xl font-semibold hover:shadow-orange transition-all font-space relative overflow-hidden"
+                >
+                  <span className="relative z-10 flex items-center justify-center gap-2">
+                    Get in Touch
+                    <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                  </span>
+                  <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                </button>
+                <a
+                  href="https://wa.me/917506060373"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group px-8 py-4 bg-transparent border-2 border-accent-orange-dark text-accent-orange-dark rounded-xl font-semibold hover:bg-orange-gradient hover:text-white hover:border-transparent transition-all duration-300 font-space"
+                >
+                  Quick Chat
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>

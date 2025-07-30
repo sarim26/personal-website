@@ -1,112 +1,73 @@
-import { useEffect, useRef, useState } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import SplitType from 'split-type'
+import { useState } from 'react'
+import { motion } from 'framer-motion'
 import Modal from './Modal'
-
-// Register GSAP plugins
-gsap.registerPlugin(ScrollTrigger)
 
 const About = () => {
   const [isModalOpen, setIsModalOpen] = useState(false)
-  const sectionRef = useRef<HTMLDivElement>(null)
-  const contentRef = useRef<HTMLDivElement>(null)
-  const backgroundRef = useRef<HTMLDivElement>(null)
-  const headingRef = useRef<HTMLDivElement>(null)
-  const buttonRef = useRef<HTMLButtonElement>(null)
 
-  useEffect(() => {
-    const section = sectionRef.current
-    const content = contentRef.current
-    const background = backgroundRef.current
-    const heading = headingRef.current
-    const button = buttonRef.current
-
-    if (!section || !content || !background || !heading || !button) return
-
-    // Create main timeline
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: "+=100%",
-        pin: true,
-        scrub: 0.5,
+  // FASTER Animation variants - no delay, smooth performance
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        duration: 0.4, // Much faster
+        staggerChildren: 0.1 // Faster stagger
       }
-    })
-
-    // Background gradient animation
-    tl.fromTo(background, 
-      { 
-        width: "0%",
-        opacity: 0 
-      },
-      {
-        width: "100%",
-        opacity: 1,
-        ease: "power1.inOut"
-      }
-    )
-
-    // Split text into lines
-    const splitHeading = new SplitType(heading, { types: 'lines' })
-    const lines = splitHeading.lines || []
-
-    // Animate each line independently
-    lines.forEach((line, i) => {
-      const wrapper = document.createElement('div')
-      wrapper.style.overflow = 'hidden'
-      line.parentNode?.insertBefore(wrapper, line)
-      wrapper.appendChild(line)
-
-      tl.fromTo(line,
-        {
-          yPercent: 100,
-          opacity: 0
-        },
-        {
-          yPercent: 0,
-          opacity: 1,
-          ease: "power2.out"
-        },
-        i * 0.1
-      )
-    })
-
-    // Button animation
-    tl.fromTo(button,
-      {
-        y: 50,
-        opacity: 0
-      },
-      {
-        y: 0,
-        opacity: 1,
-        ease: "power2.out"
-      },
-      "-=0.3"
-    )
-
-    return () => {
-      ScrollTrigger.getAll().forEach(t => t.kill())
-      if (splitHeading) splitHeading.revert()
     }
-  }, [])
+  }
+
+  const slideInVariants = {
+    hidden: { x: -30, opacity: 0 }, // Less movement
+    visible: {
+      x: 0,
+      opacity: 1,
+      transition: {
+        duration: 0.5, // Faster
+        ease: "easeOut"
+      }
+    }
+  }
+
+  const backgroundVariants = {
+    hidden: { width: "0%", opacity: 0 },
+    visible: {
+      width: "100%",
+      opacity: 1,
+      transition: {
+        duration: 0.6, // Much faster background sweep
+        ease: "easeOut" // Simpler easing
+      }
+    }
+  }
+
+  const textLineVariants = {
+    hidden: { y: 10, opacity: 0 }, // Less movement
+    visible: {
+      y: 0,
+      opacity: 1,
+      transition: {
+        duration: 0.4, // Faster text reveal
+        ease: "easeOut"
+      }
+    }
+  }
 
   return (
-    <section 
-      ref={sectionRef}
-      className="relative w-full h-screen overflow-hidden bg-[#FAFAFA]"
-    >
-      <div 
-        ref={contentRef}
-        className="relative w-full h-full"
+    <>
+      <motion.section 
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: false, amount: 0.2 }} /* REPEATS EVERY TIME! */
+        variants={containerVariants}
+        className="relative w-full h-screen overflow-hidden bg-white" /* NO PURPLE - Pure white! */
       >
-        {/* Background Gradient */}
+      <div className="relative w-full h-full">
+        {/* Background Gradient - WHITE TO ORANGE (No purple!) */}
         <div className="absolute inset-0 overflow-hidden">
-          <div 
-            ref={backgroundRef}
-            className="absolute top-0 right-0 h-full w-full bg-gradient-to-r from-bg via-text/20 to-text will-change-transform"
+          <motion.div 
+            variants={backgroundVariants}
+            className="absolute top-0 right-0 h-full bg-gradient-to-r from-white via-orange-100 to-accent-orange-light"
             style={{ clipPath: 'polygon(30% 0, 100% 0, 100% 100%, 0% 100%)' }}
           />
         </div>
@@ -115,48 +76,65 @@ const About = () => {
         <div className="relative w-full h-full flex items-center">
           {/* Text Content */}
           <div className="w-full max-w-[90rem] mx-auto px-4 xs:px-6 sm:px-8">
-            {/* Centered Heading */}
-            <div className="max-w-[65rem] mx-auto pl-0 sm:pl-8 md:pl-16 lg:pl-24">
-              <h2 
-                ref={headingRef}
-                className="relative font-orbitron text-[clamp(2rem,5vw,5rem)] leading-[1.1] font-bold"
-              >
-                <div className="mb-4 relative">
-                  <span className="text-text">I create </span>
-                  <span className="bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent">beautiful</span>
-                </div>
-                <div className="mb-4 relative">
+            {/* Centered Heading with Line-by-Line Animation */}
+            <motion.div 
+              variants={slideInVariants}
+              className="max-w-[65rem] mx-auto pl-0 sm:pl-8 md:pl-16 lg:pl-24"
+            >
+              <h2 className="relative font-orbitron text-[clamp(2rem,5vw,5rem)] leading-[1.1] font-bold">
+                <motion.div variants={textLineVariants} className="mb-4 relative">
+                  <span className="text-text">Creating </span>
+                  <span className="about-text-gradient">beautiful</span>
+                </motion.div>
+                <motion.div variants={textLineVariants} className="mb-4 relative">
                   <span className="text-text">experiences that delight</span>
-                </div>
-                <div className="mb-4">
+                </motion.div>
+                <motion.div variants={textLineVariants} className="mb-4">
                   <span className="text-text">and </span>
-                  <span className="bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent"> engage users</span>
-                </div>
+                  <span className="about-text-gradient"> engage users</span>
+                </motion.div>
               </h2>
-            </div>
+            </motion.div>
 
-            {/* Know More Button */}
-            <button
-              ref={buttonRef}
+            {/* Know More Button - Floating Animation */}
+            <motion.button
+              variants={{
+                hidden: { y: 20, opacity: 0 },
+                visible: {
+                  y: 0,
+                  opacity: 1,
+                  transition: {
+                    duration: 0.4, // Much faster button
+                    ease: "easeOut",
+                    delay: 0.2 // Less delay
+                  }
+                }
+              }}
+              whileHover={{ 
+                scale: 1.05,
+                boxShadow: "0 10px 30px rgba(255, 138, 76, 0.4)"
+              }}
+              whileTap={{ scale: 0.95 }}
               onClick={() => setIsModalOpen(true)}
-              className="absolute bottom-16 left-8 xs:left-12 sm:left-16 px-6 py-3 bg-gradient-to-r from-accent-orange-dark to-accent-orange-light text-white rounded-full font-space text-lg hover:from-accent-orange-light hover:to-accent-orange-dark transition-colors shadow-lg"
+              className="about-button absolute bottom-16 left-8 xs:left-12 sm:left-16 px-6 py-3 bg-gradient-to-r from-accent-orange-dark to-accent-orange-light text-white rounded-full font-space text-lg hover:from-accent-orange-light hover:to-accent-orange-dark shadow-lg"
             >
               Know more about me
-            </button>
+            </motion.button>
           </div>
         </div>
       </div>
+    </motion.section>
 
-      {/* Modal */}
-      <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
+    {/* Modal - Outside the main section */}
+    <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
         <div className="space-y-4 max-h-[70vh] overflow-y-auto pr-2">
           <h3 className="font-orbitron text-xl font-bold text-text sticky top-0 bg-bg py-2">About Me</h3>
           
           {/* Main Bio */}
           <div className="space-y-3">
-            <p className="font-space text-base text-text/80">
+            <p className="font-space text-base text-text/80 leading-relaxed">
             I'm a full-stack developer with a global perspective, currently building and shipping projects while preparing to pursue my Computer Science degree. My journey in tech started from curiosity and a love for making ideas real—whether it's crafting fast, clean web apps or designing tools that help people work better.</p>
-            <p className="font-space text-base text-text/80">
+            <p className="font-space text-base text-text/80 leading-relaxed">
             Outside of coding, I enjoy exploring ethical hacking, playing guitar, and collaborating on projects like Calley AI, where I've led both frontend and backend development. I believe that clean code, intuitive design, and practical execution can turn simple ideas into tools that genuinely help people.</p>
           </div>
 
@@ -229,7 +207,7 @@ const About = () => {
           </div>
         </div>
       </Modal>
-    </section>
+    </>
   )
 }
 

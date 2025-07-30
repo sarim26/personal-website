@@ -11,6 +11,9 @@
 
   html {
     scroll-behavior: smooth;
+    /* Optimize scrolling performance */
+    -webkit-overflow-scrolling: touch;
+    overflow-scrolling: touch;
   }
 
   html.lenis {
@@ -37,6 +40,11 @@
     @apply bg-bg text-text font-space;
     margin: 0;
     overflow-x: hidden;
+    /* Optimize rendering performance */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Better trackpad scrolling */
+    overscroll-behavior-y: none;
   }
 
   /* Custom Scrollbar */
@@ -62,8 +70,8 @@
 @layer components {
   #about {
     width: 100%;
-    @apply bg-bg;
-    background-image: linear-gradient(to bottom, theme('colors.bg'), theme('colors.accent.primary'));
+    @apply bg-white;
+    background-image: linear-gradient(to bottom, theme('colors.white'), theme('colors.accent.orange-light'));
   }
   
   #projects {
@@ -87,6 +95,37 @@
   .hero-mask {
     transform-origin: top;
     will-change: transform;
+  }
+  
+  /* About Section Enhancements - FAST WHITE-ORANGE */
+  .about-text-gradient {
+    background: linear-gradient(45deg, theme('colors.accent.orange.dark'), theme('colors.accent.orange.light'), theme('colors.orange.300'));
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-pulse 1.5s ease-in-out infinite; /* Much faster pulse */
+  }
+  
+  @keyframes gradient-pulse {
+    0%, 100% { 
+      background-position: 0% 50%; 
+      filter: brightness(1) saturate(1);
+    }
+    50% { 
+      background-position: 100% 50%; 
+      filter: brightness(1.3) saturate(1.2); /* More vibrant orange */
+    }
+  }
+  
+  /* FAST button transitions - no delay */
+  .about-button {
+    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1); /* Much faster */
+  }
+  
+  .about-button:hover {
+    transform: translateY(-1px); /* Less movement for speed */
+    filter: drop-shadow(0 6px 12px rgba(255, 138, 76, 0.4)); /* Brighter orange shadow */
   }
 }
 

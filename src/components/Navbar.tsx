@@ -46,7 +46,7 @@ const Navbar = () => {
       } else if (currentSection === 'testimonials') {
         // Check which testimonial panel is visible
         const testimonialElements = document.querySelectorAll('.panel');
-        testimonialElements.forEach((element, index) => {
+        testimonialElements.forEach((element) => {
           const rect = element.getBoundingClientRect();
           if (rect.top <= 100 && rect.bottom >= 100) {
             setNavTextColor(element.classList.contains('bg-white') ? 'black' : 'white');
@@ -83,18 +83,7 @@ const Navbar = () => {
     return navTextColor === 'black' ? 'text-black hover:text-black/80' : 'text-white hover:text-white/80';
   };
 
-  const getNavItemColor = (itemId: string) => {
-    const isActive = activeSection === itemId;
-    const baseColor = navTextColor === 'black' ? 'text-black' : 'text-white';
-    const inactiveColor = navTextColor === 'black' ? 'text-black/60' : 'text-white/60';
-    const hoverColor = navTextColor === 'black' ? 'hover:text-black' : 'hover:text-white';
-    
-    if (activeSection === 'about' && itemId !== 'about') {
-      return `text-white/60 hover:text-white`;
-    }
-    
-    return isActive ? baseColor : `${inactiveColor} ${hoverColor}`;
-  };
+
 
   const navigationItems = [
     { id: 'about', label: 'About' },
@@ -106,15 +95,18 @@ const Navbar = () => {
 
   return (
     <>
-      <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-black/10 backdrop-blur-sm' : 'bg-transparent'}`}>
+      <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-black/20 backdrop-blur-md border-b border-white/10' : 'bg-transparent'}`}>
         <div className="max-w-[90rem] mx-auto px-4 xs:px-6 sm:px-8">
           <div className="flex items-center justify-between h-16 sm:h-20">
-            {/* Brand */}
+            {/* Enhanced Brand */}
             <button 
               onClick={() => scrollToSection('hero')} 
-              className={`text-xl sm:text-2xl font-bold transition-colors font-orbitron ${getBrandTextColor()}`}
+              className={`text-xl sm:text-2xl font-bold transition-all duration-300 font-orbitron ${getBrandTextColor()} hover:scale-105`}
             >
-              Sarim Shaikh
+              <span className="flex items-center gap-2">
+                <span className="w-2 h-2 bg-orange-gradient rounded-full animate-pulse"></span>
+                Sarim Shaikh
+              </span>
             </button>
 
             {/* Navigation Links - Desktop */}
@@ -123,15 +115,17 @@ const Navbar = () => {
                 <button 
                   key={id}
                   onClick={() => scrollToSection(id)}
-                  className={`font-space text-sm sm:text-base transition-colors ${
+                  className={`font-space text-sm sm:text-base transition-all duration-300 px-3 py-2 rounded-lg ${
                     activeSection === id
-                      ? 'bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent font-bold'
+                      ? 'bg-orange-gradient-soft border border-accent-orange-dark/30'
                       : navTextColor === 'black'
-                      ? 'text-black hover:text-black/80'
-                      : 'text-white hover:text-white/80'
+                      ? 'text-black hover:text-black/80 hover:bg-black/5'
+                      : 'text-white hover:text-white/80 hover:bg-white/10'
                   }`}
                 >
-                  {label}
+                  <span className={activeSection === id ? 'bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent font-bold' : ''}>
+                    {label}
+                  </span>
                 </button>
               ))}
             </div>
@@ -162,15 +156,17 @@ const Navbar = () => {
       >
         <div className="flex flex-col items-center justify-center min-h-screen space-y-8">
           {navigationItems.map(({ id, label }) => (
-            <button 
-              key={id}
-              onClick={() => scrollToSection(id)}
-              className={`text-2xl font-space text-white/60 hover:text-white transition-colors ${
-                activeSection === id ? 'text-white' : ''
-              }`}
-            >
-              {label}
-            </button>
+                          <button 
+                key={id}
+                onClick={() => scrollToSection(id)}
+                className={`text-2xl font-space transition-colors ${
+                  activeSection === id 
+                    ? 'bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent font-bold' 
+                    : 'text-white/60 hover:text-white'
+                }`}
+              >
+                {label}
+              </button>
           ))}
         </div>
       </div>
