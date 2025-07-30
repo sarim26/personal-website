@@ -85,7 +85,8 @@ const Navbar = () => {
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
-      const offset = sectionId === 'about' ? -850 : 0;
+      // Small offset to account for fixed navbar height
+      const offset = 0; // Consistent offset for all sections
       const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
       window.scrollTo({
         top: elementPosition - offset,
