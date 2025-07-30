@@ -67,9 +67,9 @@ const Projects = () => {
         </div>
       </div>
 
-      {/* REDESIGNED PROJECTS GRID */}
-      <div className="max-w-[95rem] mx-auto px-8 pb-20">
-        <div className="space-y-32">
+      {/* ULTRA RESPONSIVE PROJECTS GRID */}
+      <div className="max-w-[95rem] mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16 lg:pb-20">
+        <div className="space-y-16 sm:space-y-20 lg:space-y-32">
           {projects.map((project, index) => (
             <motion.div
               key={project.title}
@@ -77,7 +77,7 @@ const Projects = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
               viewport={{ once: false, margin: "-10%" }}
-              className={`flex items-center gap-16 ${index % 2 === 1 ? 'flex-row-reverse' : ''}`}
+              className={`flex flex-col ${index % 2 === 1 ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-center gap-8 sm:gap-12 lg:gap-16`}
             >
               {/* PROJECT IMAGE */}
               <div className="flex-1 relative group">
@@ -116,12 +116,12 @@ const Projects = () => {
                     <span className="text-gray-500 font-space">{project.year}</span>
                   </div>
                   
-                  <h3 className="text-4xl md:text-5xl font-bold font-orbitron text-black leading-tight">
+                  <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold font-orbitron text-black leading-tight">
                     {project.title}
                   </h3>
                 </div>
 
-                <p className="text-lg text-gray-600 font-space leading-relaxed max-w-xl">
+                <p className="text-base sm:text-lg text-gray-600 font-space leading-relaxed max-w-xl">
                   {project.description}
                 </p>
 

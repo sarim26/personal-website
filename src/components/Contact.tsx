@@ -23,9 +23,9 @@ const Contact = () => {
             </p>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-12">
             {/* Enhanced Contact Form */}
-            <div className="bg-card-gradient shadow-large rounded-2xl p-8 border border-border-light hover:shadow-orange-soft transition-all duration-500">
+            <div className="bg-card-gradient shadow-large rounded-2xl p-6 sm:p-8 border border-border-light hover:shadow-orange-soft transition-all duration-500">
               <div className="mb-6">
                 <h3 className="text-2xl font-bold text-text mb-2 font-orbitron">Send Message</h3>
                 <p className="text-text-secondary font-space">Fill out the form below and I'll get back to you soon.</p>

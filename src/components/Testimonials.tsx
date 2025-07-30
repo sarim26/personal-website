@@ -60,8 +60,8 @@ const Testimonials = () => {
             </p>
           </div>
 
-          {/* Testimonials Grid - SLIDING ANIMATIONS */}
-          <div className="grid lg:grid-cols-3 gap-8 mb-16">
+          {/* ULTRA RESPONSIVE Testimonials Grid - SLIDING ANIMATIONS */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-12 sm:mb-16">
             {testimonials.map((testimonial, index) => (
               <motion.div
                 key={testimonial.name}

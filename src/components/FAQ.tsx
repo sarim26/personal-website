@@ -54,12 +54,12 @@ const FAQ = () => {
             </p>
           </div>
 
-          {/* Enhanced FAQ Items */}
-          <div className="space-y-6">
+          {/* ULTRA RESPONSIVE FAQ Items */}
+          <div className="space-y-4 sm:space-y-6">
             {faqs.map((faq, index) => (
               <div 
                 key={index}
-                className="bg-white/5 backdrop-blur-sm rounded-xl border border-white/10 p-6 hover:bg-white/[0.07] transition-all duration-300"
+                className="bg-white/5 backdrop-blur-sm rounded-xl border border-white/10 p-4 sm:p-6 hover:bg-white/[0.07] transition-all duration-300"
               >
                 <button
                   onClick={() => setOpenIndex(openIndex === index ? null : index)}

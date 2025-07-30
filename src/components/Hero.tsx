@@ -73,15 +73,15 @@ const Hero = () => {
           </div>
         </h1>
 
-        {/* Enhanced Tagline with better visual hierarchy */}
-        <div className="mb-20">
-          <div className="inline-flex items-center bg-orange-gradient-soft rounded-full px-6 py-3 mb-6 border border-accent-orange-dark/20">
-            <span className="animate-pulse-slow text-2xl mr-3">⚡</span>
-            <span className="text-lg font-semibold font-space">
+        {/* ULTRA RESPONSIVE Enhanced Tagline */}
+        <div className="mb-12 sm:mb-16 lg:mb-20">
+          <div className="inline-flex items-center bg-orange-gradient-soft rounded-full px-4 sm:px-6 py-2 sm:py-3 mb-4 sm:mb-6 border border-accent-orange-dark/20">
+            <span className="animate-pulse-slow text-xl sm:text-2xl mr-2 sm:mr-3">⚡</span>
+            <span className="text-sm sm:text-base lg:text-lg font-semibold font-space">
               Full-stack Developer & <span className="bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent">AI</span> Enthusiast
             </span>
           </div>
-          <p className="text-xl text-text-secondary max-w-4xl leading-relaxed font-space">
+          <p className="text-base sm:text-lg lg:text-xl text-text-secondary max-w-4xl leading-relaxed font-space">
             I build <span className="bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent font-semibold">fast, elegant</span> web products while documenting the journey. Focused on creating intuitive digital experiences that engage users and help businesses grow. Currently exploring the intersection of <span className="bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent font-semibold">AI</span> and web development.
           </p>
         </div>
