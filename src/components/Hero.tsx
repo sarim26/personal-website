@@ -96,7 +96,7 @@ const Hero = () => {
               <h3 className="stat-number text-3xl font-bold bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent mb-3 animate-gradient-x font-orbitron">Student</h3>
               <p className="text-sm text-text-secondary font-space">Developer & Designer</p>
               <div className="w-full h-1 bg-border-light rounded-full mt-3 overflow-hidden">
-                <div className="h-full bg-orange-gradient rounded-full w-4/5 group-hover:w-full transition-all duration-700"></div>
+                <div className="h-full bg-orange-gradient rounded-full w-3/4 group-hover:w-full transition-all duration-500 ease-out"></div>
               </div>
             </div>
           </div>
@@ -105,7 +105,7 @@ const Hero = () => {
               <h3 className="stat-number text-3xl font-bold bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent mb-3 animate-gradient-x font-orbitron">A.I.</h3>
               <p className="text-sm text-text-secondary font-space">Startup Founder</p>
               <div className="w-full h-1 bg-border-light rounded-full mt-3 overflow-hidden">
-                <div className="h-full bg-orange-gradient rounded-full w-3/5 group-hover:w-full transition-all duration-700"></div>
+                <div className="h-full bg-orange-gradient rounded-full w-3/4 group-hover:w-full transition-all duration-500 ease-out"></div>
               </div>
             </div>
           </div>
@@ -114,7 +114,7 @@ const Hero = () => {
               <h3 className="stat-number text-3xl font-bold bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent mb-3 animate-gradient-x font-orbitron">50+</h3>
               <p className="text-sm text-text-secondary font-space">Projects Shipped</p>
               <div className="w-full h-1 bg-border-light rounded-full mt-3 overflow-hidden">
-                <div className="h-full bg-orange-gradient rounded-full w-5/6 group-hover:w-full transition-all duration-700"></div>
+                <div className="h-full bg-orange-gradient rounded-full w-3/4 group-hover:w-full transition-all duration-500 ease-out"></div>
               </div>
             </div>
           </div>
@@ -123,7 +123,7 @@ const Hero = () => {
               <h3 className="stat-number text-3xl font-bold bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent mb-3 animate-gradient-x font-orbitron">Global</h3>
               <p className="text-sm text-text-secondary font-space">Client & User Reach</p>
               <div className="w-full h-1 bg-border-light rounded-full mt-3 overflow-hidden">
-                <div className="h-full bg-orange-gradient rounded-full w-full group-hover:w-full transition-all duration-700"></div>
+                <div className="h-full bg-orange-gradient rounded-full w-3/4 group-hover:w-full transition-all duration-500 ease-out"></div>
               </div>
             </div>
           </div>
