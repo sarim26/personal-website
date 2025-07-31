@@ -13,36 +13,36 @@ const Projects = () => {
       description: "Premium event decorations platform transforming celebrations with elegant, innovative design solutions",
       image: mayalokImage,
       link: "https://mayalok.com",
-      tech: ["React", "Next.js", "Tailwind"],
-      category: "E-commerce Platform",
+      tech: ["React", "Next.js", "Tailwind", "Typescript"],
+      category: "Website for Event Decorations",
       year: "2024"
     },
     {
       title: "Go Fresh",
-      description: "Revolutionary fresh produce marketplace connecting farmers directly with consumers worldwide",
+      description: "A revolutionary personal-care marketplace offering natural, sustainable, and reusable products directly to consumers.",
       image: goFreshImage,
       link: "https://gofresh.world",
-      tech: ["React", "Node.js", "MongoDB"],
-      category: "Marketplace",
-      year: "2024"
+      tech: ["React", "Node.js", "Firebase", "Typescript", "Razorpay"],
+      category: "Marketplace for Skincare. Haircare. Wellness.",
+      year: "2025"
     },
     {
       title: "Calley AI",
-      description: "Next-generation AI assistant platform revolutionizing business automation and customer engagement",
+      description: "Next-generation AI Cold-Calling platform revolutionizing business automation and customer engagement",
       image: calleyImage,
       link: "https://calleyai.tech",
-      tech: ["Python", "FastAPI", "AI/ML"],
-      category: "AI Platform",
+      tech: ["Python", "Typescript", "React", "Tailwind"],
+      category: "Website for Automated Cold-Calling",
       year: "2024"
     },
     {
       title: "Calley Dashboard",
-      description: "Comprehensive analytics dashboard providing deep insights and powerful data visualization tools",
+      description: "Comprehensive analytics Webapp providing deep insights and powerful data visualization tools for individual clients at Calley AI",
       image: calleyDashboardImage,
       link: "https://app.calleyai.tech",
-      tech: ["React", "D3.js", "Analytics"],
-      category: "Dashboard",
-      year: "2024"
+      tech: ["React", "Firebase", "Razorpay", "Typescript", "Python", "Node.js"],
+      category: "The Automated Cold-Calling Webapp",
+      year: "2025"
     }
   ]
 
