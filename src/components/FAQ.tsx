@@ -5,29 +5,20 @@ const FAQ = () => {
 
   const faqs = [
     {
-      question: "Why choose Sarim?",
+      question: "Why Work with you?",
       answer: "I combine creative excellence with technical expertise to deliver unique, impactful digital solutions that help your business stand out."
     },
     {
       question: "What happens after I book your services?",
       answer: "After booking, we'll schedule an initial consultation to discuss your project in detail, establish goals, timeline, and create a tailored project roadmap."
     },
-    {
-      question: "How does your product design subscription work?",
-      answer: "Our design subscription offers flexible, ongoing design support with dedicated resources, regular updates, and unlimited revisions to ensure your product evolves with your needs."
-    },
+    
     {
       question: "Do you offer product design services at a flat fee?",
       answer: "Yes, I offer flat-fee packages for specific product design projects, with clear deliverables and timelines defined upfront."
     },
-    {
-      question: "What's your hourly rate?",
-      answer: "My hourly rates vary based on project complexity and requirements. Contact me for a customized quote tailored to your needs."
-    },
-    {
-      question: "Do you offer marketing design services?",
-      answer: "Yes, I provide comprehensive marketing design services including branding, social media assets, and marketing collateral."
-    },
+    
+    
     {
       question: "Do you have projects for our industry in your portfolio?",
       answer: "I have experience across various industries. Let's discuss your specific sector and how my expertise can benefit your project."
