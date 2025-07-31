@@ -47,6 +47,12 @@ const Hero = () => {
 
   return (
     <section ref={containerRef} className="min-h-screen relative overflow-hidden bg-gradient-to-br from-bg via-bg-secondary to-bg/95 px-4 xs:px-6 sm:px-8">
+      {/* Orange tint background */}
+      <div className="absolute inset-0" style={{
+        background: 'radial-gradient(circle at 85% 85%, rgba(255, 122, 26, 0.15) 0%, rgba(255, 179, 71, 0.08) 35%, rgba(251, 146, 60, 0.05) 65%, transparent 85%)',
+        mixBlendMode: 'multiply'
+      }}></div>
+
       {/* Enhanced background with multiple layers */}
       <div className="absolute inset-0 opacity-[0.15] pointer-events-none bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJhIiB4PSIwIiB5PSIwIj48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Ii43NSIgc3RpdGNoVGlsZXM9InN0aXRjaCIgdHlwZT0iZnJhY3RhbE5vaXNlIi8+PGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMCIvPjwvZmlsdGVyPjxwYXRoIGQ9Ik0wIDBoMzAwdjMwMEgweiIgZmlsdGVyPSJ1cmwoI2EpIiBvcGFjaXR5PSIuMDUiLz48L3N2Zz4=')]"></div>
       
