@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -114,24 +115,50 @@ const Navbar = () => {
 
   return (
     <>
-      <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-black/20 backdrop-blur-md border-b border-white/10' : 'bg-transparent'}`}>
+      <motion.nav 
+        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-black/20 backdrop-blur-md border-b border-white/10' : 'bg-transparent'}`}
+        initial={{ y: -100 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      >
         <div className="max-w-[90rem] mx-auto px-4 xs:px-6 sm:px-8">
           <div className="flex items-center justify-between h-16 sm:h-20">
-            {/* Enhanced Brand */}
-            <button 
+            {/* Enhanced Brand with Serge-style animations */}
+            <motion.button 
               onClick={() => scrollToSection('hero')} 
-              className={`text-xl sm:text-2xl font-bold transition-all duration-300 font-orbitron ${getBrandTextColor()} hover:scale-105`}
+              className={`text-xl sm:text-2xl font-bold transition-all duration-300 font-orbitron ${getBrandTextColor()}`}
+              whileHover={{ 
+                scale: 1.05,
+                transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1] }
+              }}
+              whileTap={{ scale: 0.95 }}
             >
               <span className="flex items-center gap-2">
-                <span className="w-2 h-2 bg-orange-gradient rounded-full animate-pulse"></span>
+                <motion.span 
+                  className="w-2 h-2 bg-orange-gradient rounded-full"
+                  animate={{ 
+                    scale: [1, 1.2, 1],
+                    opacity: [0.7, 1, 0.7]
+                  }}
+                  transition={{ 
+                    duration: 2, 
+                    repeat: Infinity,
+                    ease: [0.16, 1, 0.3, 1]
+                  }}
+                />
                 Sarim Shaikh
               </span>
-            </button>
+            </motion.button>
 
-            {/* Navigation Links - Desktop */}
-            <div className="hidden md:flex items-center space-x-8">
-              {navigationItems.map(({ id, label }) => (
-                <button 
+            {/* Navigation Links - Desktop with Serge-style animations */}
+            <motion.div 
+              className="hidden md:flex items-center space-x-8"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            >
+              {navigationItems.map(({ id, label }, index) => (
+                <motion.button 
                   key={id}
                   onClick={() => scrollToSection(id)}
                   className={`font-space text-sm sm:text-base relative px-3 py-2 rounded-lg group ${
@@ -139,83 +166,152 @@ const Navbar = () => {
                       ? 'text-black hover:text-black/80'
                       : 'text-white hover:text-white/80'
                   }`}
-                  style={{
-                    transition: 'all 0.3s ease-in-out'
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ 
+                    duration: 0.6, 
+                    delay: 0.3 + index * 0.1,
+                    ease: [0.16, 1, 0.3, 1]
                   }}
+                  whileHover={{ 
+                    scale: 1.05,
+                    y: -2,
+                    transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1] }
+                  }}
+                  whileTap={{ scale: 0.95 }}
                 >
                   {/* Background layer with transition */}
-                  <div 
-                    className={`absolute inset-0 rounded-lg transition-opacity duration-300 ${
-                      activeSection === id 
-                        ? 'opacity-100' 
-                        : 'opacity-0 group-hover:opacity-20'
-                    }`}
+                  <motion.div 
+                    className="absolute inset-0 rounded-lg"
                     style={{
                       background: 'linear-gradient(to right, var(--accent-orange-dark), var(--accent-orange-light))',
                     }}
-                  ></div>
+                    initial={{ opacity: 0 }}
+                    animate={{ 
+                      opacity: activeSection === id ? 1 : 0
+                    }}
+                    whileHover={{ opacity: activeSection === id ? 1 : 0.2 }}
+                    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                  />
                   
                   {/* Border layer */}
-                  <div 
-                    className={`absolute inset-0 rounded-lg border transition-opacity duration-300 ${
+                  <motion.div 
+                    className={`absolute inset-0 rounded-lg border ${
                       activeSection === id 
-                        ? 'opacity-30 border-accent-orange-dark' 
-                        : 'opacity-0 border-current group-hover:opacity-10'
+                        ? 'border-accent-orange-dark' 
+                        : 'border-current'
                     }`}
-                  ></div>
+                    initial={{ opacity: 0 }}
+                    animate={{ 
+                      opacity: activeSection === id ? 0.3 : 0
+                    }}
+                    whileHover={{ opacity: activeSection === id ? 0.3 : 0.1 }}
+                    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                  />
 
                   {/* Text layer */}
-                  <span className={`relative z-10 ${
+                  <span className={`relative z-10 transition-all duration-300 ${
                     activeSection === id 
                       ? 'bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent font-bold' 
                       : ''
                   }`}>
                     {label}
                   </span>
-                </button>
+                </motion.button>
               ))}
-            </div>
+            </motion.div>
 
-            {/* Mobile Menu Button */}
-            <button 
+            {/* Mobile Menu Button with Serge-style animations */}
+            <motion.button 
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className={`md:hidden p-2 ${navTextColor === 'black' ? 'text-black' : 'text-white'}`}
               aria-label="Toggle mobile menu"
+              whileHover={{ 
+                scale: 1.1,
+                transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1] }
+              }}
+              whileTap={{ scale: 0.9 }}
             >
               <div className="w-6 h-5 relative flex flex-col justify-between">
-                <span className={`w-full h-0.5 bg-current transform transition-all duration-300 ${isMobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></span>
-                <span className={`w-full h-0.5 bg-current transition-all duration-300 ${isMobileMenuOpen ? 'opacity-0' : ''}`}></span>
-                <span className={`w-full h-0.5 bg-current transform transition-all duration-300 ${isMobileMenuOpen ? '-rotate-45 -translate-y-2' : ''}`}></span>
+                <motion.span 
+                  className="w-full h-0.5 bg-current origin-center"
+                  animate={{
+                    rotate: isMobileMenuOpen ? 45 : 0,
+                    y: isMobileMenuOpen ? 8 : 0
+                  }}
+                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                />
+                <motion.span 
+                  className="w-full h-0.5 bg-current"
+                  animate={{ opacity: isMobileMenuOpen ? 0 : 1 }}
+                  transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                />
+                <motion.span 
+                  className="w-full h-0.5 bg-current origin-center"
+                  animate={{
+                    rotate: isMobileMenuOpen ? -45 : 0,
+                    y: isMobileMenuOpen ? -8 : 0
+                  }}
+                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                />
               </div>
-            </button>
+            </motion.button>
           </div>
         </div>
-      </nav>
+      </motion.nav>
 
-      {/* Mobile Menu Overlay */}
-      <div 
-        className={`fixed inset-0 bg-black/95 z-40 transition-all duration-300 md:hidden ${
-          isMobileMenuOpen 
-            ? 'opacity-100 pointer-events-auto' 
-            : 'opacity-0 pointer-events-none'
-        }`}
-      >
-        <div className="flex flex-col items-center justify-center min-h-screen space-y-8">
-          {navigationItems.map(({ id, label }) => (
-                          <button 
-                key={id}
-                onClick={() => scrollToSection(id)}
-                className={`text-2xl font-space transition-colors ${
-                  activeSection === id 
-                    ? 'bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent font-bold' 
-                    : 'text-white/60 hover:text-white'
-                }`}
-              >
-                {label}
-              </button>
-          ))}
-        </div>
-      </div>
+      {/* Mobile Menu Overlay with Serge-style animations */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div 
+            className="fixed inset-0 bg-black/95 z-40 md:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <motion.div 
+              className="flex flex-col items-center justify-center min-h-screen space-y-8"
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              transition={{ 
+                duration: 0.5, 
+                delay: 0.1,
+                ease: [0.16, 1, 0.3, 1] 
+              }}
+            >
+              {navigationItems.map(({ id, label }, index) => (
+                <motion.button 
+                  key={id}
+                  onClick={() => scrollToSection(id)}
+                  className={`text-2xl font-space transition-colors ${
+                    activeSection === id 
+                      ? 'bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent font-bold' 
+                      : 'text-white/60 hover:text-white'
+                  }`}
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 30 }}
+                  transition={{ 
+                    duration: 0.5, 
+                    delay: 0.2 + index * 0.1,
+                    ease: [0.16, 1, 0.3, 1] 
+                  }}
+                  whileHover={{ 
+                    scale: 1.05,
+                    y: -4,
+                    transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1] }
+                  }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  {label}
+                </motion.button>
+              ))}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 };

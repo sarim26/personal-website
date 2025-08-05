@@ -5,26 +5,27 @@ import Modal from './Modal'
 const About = () => {
   const [isModalOpen, setIsModalOpen] = useState(false)
 
-  // FASTER Animation variants - no delay, smooth performance
+  // SERGE STUDIOS-STYLE Animation variants - Ultra smooth performance
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: {
-        duration: 0.4, // Much faster
-        staggerChildren: 0.1 // Faster stagger
+        duration: 0.3,
+        staggerChildren: 0.08,
+        ease: [0.16, 1, 0.3, 1] // Serge's signature easing
       }
     }
   }
 
   const slideInVariants = {
-    hidden: { x: -30, opacity: 0 }, // Less movement
+    hidden: { x: -20, opacity: 0 }, // Minimal movement like Serge
     visible: {
       x: 0,
       opacity: 1,
       transition: {
-        duration: 0.5, // Faster
-        ease: "easeOut"
+        duration: 0.8,
+        ease: [0.16, 1, 0.3, 1] // Serge's cubic-bezier
       }
     }
   }
@@ -35,20 +36,20 @@ const About = () => {
       width: "100%",
       opacity: 1,
       transition: {
-        duration: 0.6, // Much faster background sweep
-        ease: "easeOut" // Simpler easing
+        duration: 0.8,
+        ease: [0.16, 1, 0.3, 1] // Serge's smooth sweep
       }
     }
   }
 
   const textLineVariants = {
-    hidden: { y: 10, opacity: 0 }, // Less movement
+    hidden: { y: 8, opacity: 0 }, // Subtle movement
     visible: {
       y: 0,
       opacity: 1,
       transition: {
-        duration: 0.4, // Faster text reveal
-        ease: "easeOut"
+        duration: 0.6,
+        ease: [0.16, 1, 0.3, 1] // Consistent Serge easing
       }
     }
   }
@@ -71,7 +72,7 @@ const About = () => {
         <div className="absolute inset-0 overflow-hidden">
           <motion.div 
             variants={backgroundVariants}
-            className="absolute top-0 right-0 h-full bg-gradient-to-r from-white via-orange-100 to-accent-orange-light"
+            className="absolute top-0 right-0 h-full bg-gradient-to-br from-white via-orange-50 via-orange-100 to-orange-200"
             style={{ clipPath: 'polygon(30% 0, 100% 0, 100% 100%, 0% 100%)' }}
           />
         </div>
@@ -115,12 +116,13 @@ const About = () => {
                 }
               }}
               whileHover={{ 
-                scale: 1.05,
-                boxShadow: "0 10px 30px rgba(255, 138, 76, 0.4)"
+                scale: 1.02, // Subtle like Serge
+                y: -4, // Gentle lift
+                transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] }
               }}
-              whileTap={{ scale: 0.95 }}
+              whileTap={{ scale: 0.98 }}
               onClick={() => setIsModalOpen(true)}
-              className="about-button absolute bottom-16 left-8 xs:left-12 sm:left-16 px-6 py-3 bg-gradient-to-r from-accent-orange-dark to-accent-orange-light text-white rounded-full font-space text-lg hover:from-accent-orange-light hover:to-accent-orange-dark shadow-lg"
+              className="about-button absolute bottom-16 left-8 xs:left-12 sm:left-16 px-6 py-3 bg-gradient-to-r from-accent-orange-dark to-accent-orange-light text-white rounded-full font-space text-lg hover:from-accent-orange-light hover:to-accent-orange-dark shadow-lg serge-hover transition-all duration-500"
             >
               Know more about me
             </motion.button>

@@ -50,15 +50,33 @@ const Testimonials = () => {
       <section className="min-h-screen w-full bg-gradient-to-br from-bg via-bg-secondary to-bg relative py-20">
         <div className="max-w-[90rem] mx-auto px-4 xs:px-6 sm:px-8">
           
-          {/* Section Header - Serge Studios style */}
-          <div className="text-center mb-20">
-            <h2 className="text-[clamp(2.5rem,5vw,4rem)] font-bold text-text mb-6 font-orbitron">
+          {/* Section Header - Serge Studios style with smooth animations */}
+          <motion.div 
+            className="text-center mb-20"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            viewport={{ once: false, amount: 0.3 }}
+          >
+            <motion.h2 
+              className="text-[clamp(2.5rem,5vw,4rem)] font-bold text-text mb-6 font-orbitron"
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+              viewport={{ once: false }}
+            >
               Clients are <span className="bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent">saying</span>
-            </h2>
-            <p className="text-xl text-text-secondary max-w-2xl mx-auto font-space">
+            </motion.h2>
+            <motion.p 
+              className="text-xl text-text-secondary max-w-2xl mx-auto font-space"
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              viewport={{ once: false }}
+            >
               Working with incredible teams to build exceptional digital experiences.
-            </p>
-          </div>
+            </motion.p>
+          </motion.div>
 
           {/* ULTRA RESPONSIVE Testimonials Grid - SLIDING ANIMATIONS */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-12 sm:mb-16">
@@ -79,21 +97,19 @@ const Testimonials = () => {
                 }}
                 transition={{ 
                   duration: 0.8, 
-                  delay: index * 0.2,
-                  ease: "easeOut",
-                  type: "spring",
-                  stiffness: 80
+                  delay: index * 0.1, // Faster stagger like Serge
+                  ease: [0.16, 1, 0.3, 1], // Serge's signature easing
                 }}
                 viewport={{ once: false, margin: "-10%" }} // Repeat on every scroll
                 whileHover={{ 
-                  scale: 1.03,
-                  y: -8,
-                  transition: { duration: 0.3 }
+                  scale: 1.02, // Subtle like Serge
+                  y: -4, // Gentle lift
+                  transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] }
                 }}
                 className="group"
               >
                 {/* Clean testimonial card */}
-                <div className="bg-card-gradient rounded-2xl p-8 shadow-soft border border-border-light hover:shadow-medium transition-all duration-500 h-full flex flex-col">
+                <div className="bg-card-gradient rounded-2xl p-8 shadow-soft border border-border-light hover:shadow-medium serge-hover transition-all duration-500 h-full flex flex-col">
                   
                   {/* Quote - Large and prominent */}
                   <div className="flex-1 mb-8">
@@ -140,9 +156,21 @@ const Testimonials = () => {
             ))}
           </div>
 
-          {/* Bottom CTA - Serge Studios style */}
-          <div className="text-center">
-            <div className="inline-flex items-center gap-4 bg-card-gradient rounded-2xl px-8 py-6 shadow-soft border border-border-light">
+          {/* Bottom CTA - Serge Studios style with smooth animations */}
+          <motion.div 
+            className="text-center"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            viewport={{ once: false, amount: 0.5 }}
+          >
+            <motion.div 
+              className="inline-flex items-center gap-4 bg-card-gradient rounded-2xl px-8 py-6 shadow-soft border border-border-light serge-hover"
+              whileHover={{
+                y: -4,
+                transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] }
+              }}
+            >
               <div className="flex -space-x-2">
                 <div className="w-10 h-10 bg-orange-gradient rounded-full border-2 border-white"></div>
                 <div className="w-10 h-10 bg-gray-200 rounded-full border-2 border-white"></div>
@@ -156,14 +184,20 @@ const Testimonials = () => {
                   Building the future, one project at a time
                 </p>
               </div>
-              <button 
+              <motion.button 
                 onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
                 className="bg-orange-gradient text-white px-6 py-3 rounded-xl font-space font-semibold hover:shadow-orange transition-all duration-300 ml-4"
+                whileHover={{
+                  scale: 1.02,
+                  y: -2,
+                  transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1] }
+                }}
+                whileTap={{ scale: 0.98 }}
               >
                 Let's work together
-              </button>
-            </div>
-          </div>
+              </motion.button>
+            </motion.div>
+          </motion.div>
         </div>
       </section>
     </div>

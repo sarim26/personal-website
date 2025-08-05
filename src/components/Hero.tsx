@@ -13,28 +13,39 @@ const Hero = () => {
   useLayoutEffect(() => {
     // RESTORED ORIGINAL ANIMATIONS with performance optimizations
     let ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
+      // Use Serge Studios' exact easing curve
+      const tl = gsap.timeline({ defaults: { ease: 'cubic-bezier(0.16, 1, 0.3, 1)' } })
+      
+      // Enable hardware acceleration
+      gsap.set(containerRef.current, { force3D: true })
+      
       tl.fromTo(
         '.hero-mask',
         { scaleY: 1 },
-        { scaleY: 0, duration: 1.2, transformOrigin: 'top' } // Slightly faster than original 1.5s
+        { 
+          scaleY: 0, 
+          duration: 0.8, 
+          transformOrigin: 'top', 
+          ease: 'cubic-bezier(0.16, 1, 0.3, 1)', // Serge's signature easing
+          force3D: true 
+        }
       )
       .fromTo(
         headingRef.current?.children || [],
-        { y: 100, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.8, stagger: 0.15 }, // Slightly faster
-        '-=0.4'
+        { y: 60, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.6, stagger: 0.1, ease: 'power2.out' }, // Faster with less movement
+        '-=0.3'
       )
       .fromTo(
         statsRef.current?.children || [],
-        { y: 50, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.6, stagger: 0.08 }, // Slightly faster
-        '-=0.4'
+        { y: 30, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.5, stagger: 0.05, ease: 'power2.out' }, // Much faster
+        '-=0.3'
       )
-      // Optimized gradient animation - lighter than original
+      // Simplified gradient animation - much lighter
       gsap.to('.stat-number', {
         backgroundPositionX: '200%',
-        duration: 6, // Faster than original 8s
+        duration: 4, // Even faster
         ease: 'none',
         repeat: -1
       })

@@ -1,7 +1,45 @@
 import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const FAQ = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+  // Serge Studios-style animation variants
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        duration: 0.3,
+        staggerChildren: 0.1,
+        ease: [0.16, 1, 0.3, 1]
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { y: 20, opacity: 0 },
+    visible: {
+      y: 0,
+      opacity: 1,
+      transition: {
+        duration: 0.8,
+        ease: [0.16, 1, 0.3, 1]
+      }
+    }
+  };
+
+  const headerVariants = {
+    hidden: { y: 20, opacity: 0 },
+    visible: {
+      y: 0,
+      opacity: 1,
+      transition: {
+        duration: 0.8,
+        ease: [0.16, 1, 0.3, 1]
+      }
+    }
+  };
 
   const faqs = [
     {
@@ -26,7 +64,14 @@ const FAQ = () => {
   ];
 
   return (
-    <div id="faq" className="min-h-screen w-full bg-gradient-to-br from-black via-gray-900 to-black relative flex items-center justify-center py-12 sm:py-16 md:py-20">
+    <motion.div 
+      id="faq" 
+      className="min-h-screen w-full bg-gradient-to-br from-black via-gray-900 to-black relative flex items-center justify-center py-12 sm:py-16 md:py-20"
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: false, amount: 0.2 }}
+      variants={containerVariants}
+    >
       {/* Simplified background decoration for performance */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-1/4 left-1/4 w-48 h-48 bg-orange-gradient-soft rounded-full opacity-10"></div>
@@ -35,50 +80,111 @@ const FAQ = () => {
       
       <div className="max-w-[90rem] mx-auto px-4 xs:px-6 sm:px-8 relative z-10">
         <div className="max-w-4xl mx-auto">
-          {/* Enhanced header */}
-          <div className="text-center mb-16">
-            <h2 className="text-[clamp(2.5rem,5vw,4rem)] font-bold text-white mb-6 font-orbitron">
+          {/* Enhanced header with smooth animations */}
+          <motion.div 
+            className="text-center mb-16"
+            variants={headerVariants}
+          >
+            <motion.h2 
+              className="text-[clamp(2.5rem,5vw,4rem)] font-bold text-white mb-6 font-orbitron"
+              variants={headerVariants}
+            >
               Frequently asked <span className="bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent">questions</span>
-            </h2>
-            <p className="text-white/60 text-xl max-w-2xl mx-auto font-space">
+            </motion.h2>
+            <motion.p 
+              className="text-white/60 text-xl max-w-2xl mx-auto font-space"
+              variants={headerVariants}
+            >
               Everything you need to know about working with me and my development process.
-            </p>
-          </div>
+            </motion.p>
+          </motion.div>
 
-          {/* ULTRA RESPONSIVE FAQ Items */}
+          {/* ULTRA RESPONSIVE FAQ Items with Serge-style animations */}
           <div className="space-y-4 sm:space-y-6">
             {faqs.map((faq, index) => (
-              <div 
+              <motion.div 
                 key={index}
-                className="bg-white/5 backdrop-blur-sm rounded-xl border border-white/10 p-4 sm:p-6 hover:bg-white/[0.07] transition-all duration-300"
+                className="bg-white/5 backdrop-blur-sm rounded-xl border border-white/10 p-4 sm:p-6 hover:bg-white/[0.07] serge-hover transition-all duration-500"
+                variants={itemVariants}
+                whileHover={{
+                  y: -4,
+                  transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] }
+                }}
               >
-                <button
+                <motion.button
                   onClick={() => setOpenIndex(openIndex === index ? null : index)}
                   className="w-full flex justify-between items-start group"
+                  whileHover={{
+                    scale: 1.01,
+                    transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1] }
+                  }}
+                  whileTap={{ scale: 0.99 }}
                 >
                   <span className="text-lg sm:text-xl font-semibold text-white text-left group-hover:text-accent-orange-light transition-colors pr-4 font-space">
                     {faq.question}
                   </span>
-                  <span className={`ml-4 flex-shrink-0 transition-all duration-300 ${openIndex === index ? 'rotate-180 text-accent-orange-light' : 'text-white/60'}`}>
+                  <motion.span 
+                    className={`ml-4 flex-shrink-0 ${openIndex === index ? 'text-accent-orange-light' : 'text-white/60'}`}
+                    animate={{ 
+                      rotate: openIndex === index ? 180 : 0,
+                      scale: openIndex === index ? 1.1 : 1
+                    }}
+                    transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                  >
                     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                     </svg>
-                  </span>
-                </button>
-                {openIndex === index && (
-                  <div className="mt-4 pt-4 border-t border-white/10">
-                    <p className="text-white/70 text-lg leading-relaxed font-space">
-                      {faq.answer}
-                    </p>
-                  </div>
-                )}
-              </div>
+                  </motion.span>
+                </motion.button>
+                
+                <AnimatePresence mode="wait">
+                  {openIndex === index && (
+                    <motion.div 
+                      className="mt-4 pt-4 border-t border-white/10"
+                      initial={{ opacity: 0, height: 0, y: -10 }}
+                      animate={{ 
+                        opacity: 1, 
+                        height: "auto", 
+                        y: 0,
+                        transition: {
+                          duration: 0.5,
+                          ease: [0.16, 1, 0.3, 1],
+                          height: { duration: 0.4 },
+                          opacity: { duration: 0.3, delay: 0.1 }
+                        }
+                      }}
+                      exit={{ 
+                        opacity: 0, 
+                        height: 0, 
+                        y: -10,
+                        transition: {
+                          duration: 0.3,
+                          ease: [0.16, 1, 0.3, 1]
+                        }
+                      }}
+                    >
+                      <p className="text-white/70 text-lg leading-relaxed font-space">
+                        {faq.answer}
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
             ))}
           </div>
 
-          {/* Enhanced CTA Section - FIXED WHITE PATCH */}
-          <div className="mt-16 text-center">
-            <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10 shadow-large">
+          {/* Enhanced CTA Section with Serge-style animations */}
+          <motion.div 
+            className="mt-16 text-center"
+            variants={itemVariants}
+          >
+            <motion.div 
+              className="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10 shadow-large serge-hover"
+              whileHover={{
+                y: -4,
+                transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] }
+              }}
+            >
               <h3 className="text-2xl sm:text-3xl font-bold text-white mb-4 font-orbitron">
                 Still have questions?
               </h3>
@@ -86,9 +192,15 @@ const FAQ = () => {
                 Can't find the answer you're looking for? Let's discuss your project directly.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <button
+                <motion.button
                   onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
                   className="group bg-orange-gradient text-white px-8 py-4 rounded-xl font-semibold hover:shadow-orange transition-all font-space relative overflow-hidden"
+                  whileHover={{
+                    scale: 1.02,
+                    y: -2,
+                    transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1] }
+                  }}
+                  whileTap={{ scale: 0.98 }}
                 >
                   <span className="relative z-10 flex items-center justify-center gap-2">
                     Get in Touch
@@ -97,21 +209,27 @@ const FAQ = () => {
                     </svg>
                   </span>
                   <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
-                </button>
-                <a
+                </motion.button>
+                <motion.a
                   href="https://wa.me/917506060373"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group px-8 py-4 bg-transparent border-2 border-accent-orange-dark text-accent-orange-dark rounded-xl font-semibold hover:bg-orange-gradient hover:text-white hover:border-transparent transition-all duration-300 font-space"
+                  whileHover={{
+                    scale: 1.02,
+                    y: -2,
+                    transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1] }
+                  }}
+                  whileTap={{ scale: 0.98 }}
                 >
                   Quick Chat
-                </a>
+                </motion.a>
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };
 

@@ -86,7 +86,7 @@ const Projects = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
               viewport={{ once: false, margin: "-10%" }}
-              className={`flex flex-col ${index % 2 === 1 ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-center gap-8 sm:gap-12 lg:gap-16 bg-white/5 backdrop-blur-sm rounded-3xl border border-white/10 p-6 sm:p-8 lg:p-12 hover:bg-white/[0.07] transition-all duration-500`}
+              className={`flex flex-col ${index % 2 === 1 ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-center gap-8 sm:gap-12 lg:gap-16 bg-white/5 backdrop-blur-sm rounded-3xl border border-white/10 p-6 sm:p-8 lg:p-12 hover:bg-white/[0.07] serge-hover transition-all duration-500`}
             >
               {/* PROJECT IMAGE */}
               <div className="flex-1 relative group">
@@ -101,7 +101,9 @@ const Projects = () => {
                       src={project.image}
                       alt={`${project.title} - ${project.description.substring(0, 100)}... | ${project.tech.join(', ')} | Sarim Shaikh Portfolio`}
                       loading="lazy"
-                      className="w-full h-full object-cover scale-100 transition-transform duration-700 group-hover:scale-105"
+                      decoding="async"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 40vw"
+                      className="w-full h-full object-cover scale-100 transition-transform duration-500 group-hover:scale-105 will-change-transform"
                     />
                     {/* Overlay */}
                     <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500"></div>
