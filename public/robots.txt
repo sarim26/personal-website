@@ -1,0 +1,29 @@
+User-agent: *
+Allow: /
+
+# Allow all crawlers access to all content
+Disallow: 
+
+# Sitemap location
+Sitemap: https://sarimshaikh.dev/sitemap.xml
+
+# Crawl-delay (optional - helps with server load)
+Crawl-delay: 1
+
+# Allow access to CSS and JS files for proper rendering
+Allow: *.css
+Allow: *.js
+Allow: *.png
+Allow: *.jpg
+Allow: *.jpeg
+Allow: *.gif
+Allow: *.svg
+Allow: *.webp
+
+# Block access to development files
+Disallow: *.json
+Disallow: /node_modules/
+Disallow: /src/
+Disallow: /.git/
+Disallow: /dist/
+Disallow: *.map

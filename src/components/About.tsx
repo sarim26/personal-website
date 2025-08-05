@@ -61,6 +61,10 @@ const About = () => {
         viewport={{ once: false, amount: 0.2 }} /* REPEATS EVERY TIME! */
         variants={containerVariants}
         className="relative w-full h-screen overflow-hidden bg-white" /* NO PURPLE - Pure white! */
+        id="about"
+        itemScope
+        itemType="https://schema.org/Person"
+        aria-label="About Sarim Shaikh Section"
       >
       <div className="relative w-full h-full">
         {/* Background Gradient - WHITE TO ORANGE (No purple!) */}
@@ -133,9 +137,9 @@ const About = () => {
           {/* Main Bio */}
           <div className="space-y-3">
             <p className="font-space text-base text-text/80 leading-relaxed">
-            I'm a full-stack developer with a global perspective, currently building and shipping projects while preparing to pursue my Computer Science degree. My journey in tech started from curiosity and a love for making ideas real—whether it's crafting fast, clean web apps or designing tools that help people work better.</p>
+            Mohammed Sarim Shaikh - I'm a passionate web developer from India with a global perspective, currently building and shipping innovative projects. As a full-stack developer specializing in React, Next.js, Python, and AI integration, I help businesses transform their digital presence. My journey in tech started from curiosity and a love for making ideas real—whether it's crafting fast, clean web applications or designing AI-powered tools that revolutionize business processes.</p>
             <p className="font-space text-base text-text/80 leading-relaxed">
-            Outside of coding, I enjoy exploring ethical hacking, playing guitar, and collaborating on projects like Calley AI, where I've led both frontend and backend development. I believe that clean code, intuitive design, and practical execution can turn simple ideas into tools that genuinely help people.</p>
+            Beyond web development, I enjoy exploring cybersecurity, playing guitar, and leading projects like Calley AI, where I've architected both frontend and backend solutions. Based in India and serving clients globally, I believe that clean code, intuitive design, and practical AI integration can transform simple ideas into powerful digital solutions that drive business growth and user engagement.</p>
           </div>
 
           {/* Interests & Skills */}

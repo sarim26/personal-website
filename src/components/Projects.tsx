@@ -52,6 +52,9 @@ const Projects = () => {
     <section 
       className="relative w-full min-h-screen bg-gradient-to-br from-black via-gray-900 to-black overflow-hidden"
       id="projects"
+      itemScope
+      itemType="https://schema.org/CreativeWork"
+      aria-label="Portfolio Projects Section"
     >
       {/* Background decoration for visual consistency with FAQ */}
       <div className="absolute inset-0 overflow-hidden">
@@ -96,7 +99,8 @@ const Projects = () => {
                   <div className="aspect-[4/3] relative">
                     <img 
                       src={project.image}
-                      alt={project.title}
+                      alt={`${project.title} - ${project.description.substring(0, 100)}... | ${project.tech.join(', ')} | Sarim Shaikh Portfolio`}
+                      loading="lazy"
                       className="w-full h-full object-cover scale-100 transition-transform duration-700 group-hover:scale-105"
                     />
                     {/* Overlay */}

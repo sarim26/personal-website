@@ -16,6 +16,20 @@
     overflow-scrolling: touch;
   }
 
+  /* Enhanced Space Grotesk font rendering */
+  .font-space, body {
+    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  /* Beautiful Orbitron for headings */
+  .font-orbitron {
+    font-family: 'Orbitron', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
   html.lenis {
     height: auto;
   }
@@ -40,9 +54,11 @@
     @apply bg-bg text-text font-space;
     margin: 0;
     overflow-x: hidden;
-    /* Optimize rendering performance */
+    /* Optimize rendering performance with Space Grotesk */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
     /* Better trackpad scrolling */
     overscroll-behavior-y: none;
   }
@@ -130,6 +146,31 @@
 }
 
 @layer utilities {
+  /* Space Grotesk typography enhancements */
+  .space-grotesk-enhanced {
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+  }
+
+  .space-grotesk-medium {
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+
+  .space-grotesk-semibold {
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .space-grotesk-bold {
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
   .text-gradient {
     @apply bg-gradient-to-r from-accent-primary via-accent-hover to-accent-secondary bg-clip-text text-transparent;
   }

@@ -63,10 +63,12 @@ const Hero = () => {
       <div className="hero-mask absolute inset-0 bg-text z-50"></div>
 
       <div className="max-w-[90rem] mx-auto pt-32 lg:pt-40 relative z-10">
-        {/* Main Heading */}
+        {/* Main Heading - SEO Optimized */}
         <h1 
           ref={headingRef}
           className="text-[clamp(2.5rem,8vw,5.5rem)] leading-[1.05] font-bold text-text mb-8 font-orbitron"
+          itemScope
+          itemType="https://schema.org/Person"
         >
           <div className="overflow-hidden">
             <span className="block">Crafting <span className="bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent font-extrabold">digital</span></span>
@@ -84,11 +86,11 @@ const Hero = () => {
           <div className="inline-flex items-center bg-orange-gradient-soft rounded-full px-4 sm:px-6 py-2 sm:py-3 mb-4 sm:mb-6 border border-accent-orange-dark/20">
             <span className="animate-pulse-slow text-xl sm:text-2xl mr-2 sm:mr-3">⚡</span>
             <span className="text-sm sm:text-base lg:text-lg font-semibold font-space">
-              Full-stack Developer & <span className="bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent">AI</span> Enthusiast
+              Global Web Developer | Full-stack Developer & <span className="bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent">AI</span> Expert
             </span>
           </div>
           <p className="text-base sm:text-lg lg:text-xl text-text-secondary max-w-4xl leading-relaxed font-space">
-            I build <span className="bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent font-semibold">fast, elegant</span> web products while documenting the journey. Focused on creating intuitive digital experiences that engage users and help businesses grow. Currently exploring the intersection of <span className="bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent font-semibold">AI</span> and web development.
+            Mohammed Sarim Shaikh - <span className="bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent font-semibold">World-class web developer</span> building fast, elegant web products for businesses and startups globally. Specialized in React, Next.js, Python, and AI integration. Focused on creating intuitive digital experiences that engage users and help businesses grow worldwide. Currently exploring the intersection of <span className="bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent font-semibold">AI</span> and modern web development.
           </p>
         </div>
 
