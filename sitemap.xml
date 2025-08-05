@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+  <!-- Homepage - Mohammed Sarim Shaikh Global Web Developer -->
+  <url>
+    <loc>https://sarimshaikh.dev/</loc>
+    <lastmod>2025-01-23T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  
+  <!-- About Section - Mohammed Sarim Shaikh About -->
+  <url>
+    <loc>https://sarimshaikh.dev/#about</loc>
+    <lastmod>2025-01-23T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Projects Section - Global Web Development Portfolio -->
+  <url>
+    <loc>https://sarimshaikh.dev/#projects</loc>
+    <lastmod>2025-01-23T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  
+  <!-- Contact Section - Hire Global Web Developer -->
+  <url>
+    <loc>https://sarimshaikh.dev/#contact</loc>
+    <lastmod>2025-01-23T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  <!-- Hero Section - Full-stack Developer & AI Expert -->
+  <url>
+    <loc>https://sarimshaikh.dev/#hero</loc>
+    <lastmod>2025-01-23T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Web Development Services -->
+  <url>
+    <loc>https://sarimshaikh.dev/#services</loc>
+    <lastmod>2025-01-23T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  <!-- React Developer Portfolio -->
+  <url>
+    <loc>https://sarimshaikh.dev/#react-developer</loc>
+    <lastmod>2025-01-23T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <!-- AI Developer Portfolio -->
+  <url>
+    <loc>https://sarimshaikh.dev/#ai-developer</loc>
+    <lastmod>2025-01-23T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <!-- Python Developer Portfolio -->
+  <url>
+    <loc>https://sarimshaikh.dev/#python-developer</loc>
+    <lastmod>2025-01-23T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+</urlset>
