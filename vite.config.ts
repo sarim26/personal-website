@@ -12,8 +12,7 @@ export default defineConfig(({ mode }) => ({
       output: {
         manualChunks: {
           'vendor': ['react', 'react-dom'],
-          'animations': ['framer-motion', 'gsap'],
-          'lenis': ['@studio-freight/lenis']
+          'animations': ['framer-motion', 'gsap', '@studio-freight/lenis']
         },
         chunkFileNames: 'assets/[name].[hash].js',
         entryFileNames: 'assets/[name].[hash].js',

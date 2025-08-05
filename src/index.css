@@ -129,7 +129,7 @@
   
   /* About Section Enhancements - FAST WHITE-ORANGE */
   .about-text-gradient {
-    background: linear-gradient(45deg, theme('colors.accent.orange.dark'), theme('colors.accent.orange.light'), theme('colors.orange.300'));
+    background: linear-gradient(45deg, #FF7A1A, #FFB347, #fb923c);
     background-size: 200% 200%;
     -webkit-background-clip: text;
     background-clip: text;
