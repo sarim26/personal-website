@@ -2,27 +2,44 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/LogoForPortfoliio.png" />
+    <!-- Favicon for Google Search Results -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <!-- Google-specific favicon declaration -->
+    <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png" />
+    <!-- Primary favicon for Google search results -->
+    <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="icon" type="image/png" sizes="48x48" href="/LogoForPortfoliio.png" />
     <link rel="icon" type="image/png" sizes="96x96" href="/LogoForPortfoliio.png" />
     <link rel="icon" type="image/png" sizes="144x144" href="/LogoForPortfoliio.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/LogoForPortfoliio.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <!-- Google Search Console verification -->
+    <meta name="google-site-verification" content="your-verification-code-here" />
+    <!-- Additional favicon and logo meta tags for Google -->
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="msapplication-TileImage" content="/LogoForPortfoliio.png" />
+    <meta name="msapplication-TileColor" content="#FF7A1A" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Primary Meta Tags -->
     <meta name="title" content="Mohammed Sarim Shaikh | Global Web Developer | Full-stack Developer & AI Expert" />
-    <meta name="description" content="Mohammed Sarim Shaikh - World-class web developer specializing in full-stack development, AI solutions, and modern web applications. Expert in React, Next.js, Python, and AI/ML. Available for web development projects globally. Portfolio includes Calley AI, Go Fresh marketplace, and DCS Decorations." />
+    <meta name="description" content="Transform your ideas into powerful digital solutions with Mohammed Sarim Shaikh – expert full-stack developer & AI specialist. React, Next.js, Python. Global projects delivered." />
     <meta name="keywords" content="Mohammed Sarim Shaikh, Mohammed Sarim, Sarim Shaikh, Sarim, Mohammed Shaikh, web developer, website developer, full-stack developer, React developer, web development services, freelance web developer, AI developer, Next.js developer, Python developer, FastAPI developer, portfolio website developer, e-commerce developer, startup web developer, website design, web application developer, mobile app developer, UI UX developer, frontend developer, backend developer, MERN stack developer, full stack engineer, software developer, tech consultant, web development company, digital solutions, custom website development, responsive web design, modern web developer, professional web developer, experienced web developer, top web developer, best web developer, web development expert, technology solutions, web development freelancer, web developer for hire, quality web development, fast web development, SEO web developer, performance web developer, scalable web solutions, web development portfolio, Calley AI developer, Go Fresh developer, DCS Decorations developer, machine learning developer, cybersecurity expert, startup founder, tech entrepreneur, web development mentor, coding expert, software engineer portfolio, React specialist, Next.js expert, Python web developer, FastAPI specialist, database developer, API developer, cloud developer, AWS developer, Firebase developer, MongoDB developer, remote web developer, global web developer, international web developer, worldwide web developer, expert web developer, senior web developer, lead developer, technical architect, software architect, digital consultant, technology expert, innovative developer, creative developer, problem solver, solution architect" />
     <meta name="author" content="Sarim Shaikh" />
     <meta name="robots" content="index, follow" />
     <meta name="language" content="English" />
     <meta name="revisit-after" content="7 days" />
     <meta name="theme-color" content="#FF7A1A" />
+    <meta name="msapplication-TileColor" content="#FF7A1A" />
+    <meta name="application-name" content="Sarim Shaikh Portfolio" />
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://sarimshaikh.dev/" />
-    <meta property="og:title" content="Mohammed Sarim Shaikh | Global Web Developer | Full-stack Developer & AI Expert" />
-    <meta property="og:description" content="World-class web developer - Mohammed Sarim Shaikh. Expert in React, Next.js, Python, AI/ML. Available for web development projects globally. Portfolio: Calley AI, Go Fresh, DCS Decorations." />
+    <meta property="og:title" content="Mohammed Sarim Shaikh – Full Stack Developer & AI Solutions" />
+    <meta property="og:description" content="Transform your ideas into powerful digital solutions with Mohammed Sarim Shaikh – expert full-stack developer & AI specialist. React, Next.js, Python. Global projects delivered." />
     <meta property="og:image" content="https://sarimshaikh.dev/LogoForPortfoliio.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -61,10 +78,18 @@
     
     <!-- Performance & Preloading -->
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+    <!-- Preload critical assets for faster loading -->
+    <link rel="preload" href="/favicon.ico" as="image" type="image/x-icon" />
+    <link rel="preload" href="/favicon-16x16.png" as="image" type="image/png" />
+    <link rel="preload" href="/favicon-32x32.png" as="image" type="image/png" />
+    <link rel="preload" href="/LogoForPortfoliio.png" as="image" type="image/png" />
+    <!-- DNS prefetch for external resources -->
+    <link rel="dns-prefetch" href="//www.google-analytics.com" />
+    <link rel="dns-prefetch" href="//www.googletagmanager.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
     <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
-    <title>Mohammed Sarim Shaikh | Web Developer India | Full-stack Developer & AI Expert</title>
+    <title>Mohammed Sarim Shaikh – Full Stack Developer & AI Solutions | India</title>
     
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -80,6 +105,7 @@
       ],
       "url": "https://sarimshaikh.dev",
       "image": "https://sarimshaikh.dev/LogoForPortfoliio.png",
+      "logo": "https://sarimshaikh.dev/LogoForPortfoliio.png",
       "sameAs": [
         "https://github.com/sarim26",
         "https://www.linkedin.com/in/sarim-shaikh-4385a3231"
@@ -197,6 +223,7 @@
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "Mohammed Sarim Shaikh - Web Developer Portfolio",
+      "logo": "https://sarimshaikh.dev/LogoForPortfoliio.png",
       "alternateName": [
         "Sarim Shaikh Portfolio",
         "Mohammed Sarim Portfolio",
@@ -254,6 +281,7 @@
       "description": "Professional web development services worldwide. Specializing in full-stack development, AI integration, React, Next.js, and Python development for global businesses and startups.",
       "url": "https://sarimshaikh.dev",
       "image": "https://sarimshaikh.dev/LogoForPortfoliio.png",
+      "logo": "https://sarimshaikh.dev/LogoForPortfoliio.png",
       "founder": {
         "@type": "Person",
         "name": "Mohammed Sarim Shaikh"
