@@ -101,7 +101,7 @@ const Hero = () => {
             </span>
           </div>
           <p className="text-base sm:text-lg lg:text-xl text-text-secondary max-w-4xl leading-relaxed font-space">
-            Mohammed Sarim Shaikh - <span className="bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent font-semibold">World-class web developer</span> building fast, elegant web products for businesses and startups globally. Specialized in React, Next.js, Python, and AI integration. Focused on creating intuitive digital experiences that engage users and help businesses grow worldwide. Currently exploring the intersection of <span className="bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent font-semibold">AI</span> and modern web development.
+            Mohammed Sarim Shaikh - <span className="bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent font-semibold">web developer</span> building fast, elegant web products for businesses and startups globally. Specialized in React, Next.js, Python, and AI integration. Focused on creating intuitive digital experiences that engage users and help businesses grow worldwide. Currently exploring the intersection of <span className="bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent font-semibold">AI</span> and modern web development.
           </p>
         </div>
 
