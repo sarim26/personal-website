@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import Modal from './Modal'
+import PersonalPicture from '../assets/PersonalPicture.png'
 
 const About = () => {
   const [isModalOpen, setIsModalOpen] = useState(false)
@@ -81,25 +82,107 @@ const About = () => {
         <div className="relative w-full h-full flex items-center">
           {/* Text Content */}
           <div className="w-full max-w-[90rem] mx-auto px-4 xs:px-6 sm:px-8">
-            {/* Centered Heading with Line-by-Line Animation */}
-            <motion.div 
-              variants={slideInVariants}
-              className="max-w-[65rem] mx-auto pl-0 sm:pl-8 md:pl-16 lg:pl-24"
-            >
-              <h2 className="relative font-orbitron text-[clamp(2rem,5vw,5rem)] leading-[1.1] font-bold">
-                <motion.div variants={textLineVariants} className="mb-4 relative">
-                  <span className="text-text">Creating </span>
-                  <span className="about-text-gradient">beautiful</span>
-                </motion.div>
-                <motion.div variants={textLineVariants} className="mb-4 relative">
-                  <span className="text-text">experiences that delight</span>
-                </motion.div>
-                <motion.div variants={textLineVariants} className="mb-4">
-                  <span className="text-text">and </span>
-                  <span className="about-text-gradient"> engage users</span>
-                </motion.div>
-              </h2>
-            </motion.div>
+            <div className="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-16">
+              {/* Text Content */}
+              <motion.div 
+                variants={slideInVariants}
+                className="flex-1 max-w-[65rem] lg:max-w-none"
+              >
+                <h2 className="relative font-orbitron text-[clamp(2rem,5vw,5rem)] leading-[1.1] font-bold">
+                  <motion.div variants={textLineVariants} className="mb-4 relative">
+                    <span className="text-text">Creating </span>
+                    <span className="about-text-gradient">beautiful</span>
+                  </motion.div>
+                  <motion.div variants={textLineVariants} className="mb-4 relative">
+                    <span className="text-text">experiences that delight</span>
+                  </motion.div>
+                  <motion.div variants={textLineVariants} className="mb-4">
+                    <span className="text-text">and </span>
+                    <span className="about-text-gradient"> engage users</span>
+                  </motion.div>
+                </h2>
+              </motion.div>
+
+              {/* Personal Picture */}
+              <motion.div
+                variants={{
+                  hidden: { scale: 0.8, opacity: 0, rotate: -10 },
+                  visible: {
+                    scale: 1,
+                    opacity: 1,
+                    rotate: 0,
+                    transition: {
+                      duration: 1,
+                      ease: [0.16, 1, 0.3, 1],
+                      delay: 0.3
+                    }
+                  }
+                }}
+                className="flex-shrink-0"
+              >
+                <div className="relative">
+                  {/* Glowing background effect */}
+                  <motion.div
+                    className="absolute inset-0 bg-gradient-to-r from-accent-orange-dark to-accent-orange-light rounded-full blur-xl opacity-30"
+                    animate={{
+                      scale: [1, 1.1, 1],
+                      opacity: [0.3, 0.5, 0.3]
+                    }}
+                    transition={{
+                      duration: 3,
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                  />
+                  
+                  {/* Main image container */}
+                  <motion.div
+                    className="relative w-48 h-48 sm:w-56 sm:h-56 lg:w-64 lg:h-64 rounded-full overflow-hidden border-4 border-white shadow-2xl"
+                    whileHover={{
+                      scale: 1.05,
+                      rotate: 5,
+                      transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] }
+                    }}
+                  >
+                    <motion.img
+                      src={PersonalPicture}
+                      alt="Mohammed Sarim Shaikh"
+                      className="w-full h-full object-cover"
+                      initial={{ scale: 1.2 }}
+                      animate={{ scale: 1 }}
+                      transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+                    />
+                  </motion.div>
+
+                  {/* Floating elements around the image */}
+                  <motion.div
+                    className="absolute -top-2 -right-2 w-6 h-6 bg-accent-orange-light rounded-full"
+                    animate={{
+                      y: [0, -10, 0],
+                      rotate: [0, 360]
+                    }}
+                    transition={{
+                      duration: 4,
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                  />
+                  <motion.div
+                    className="absolute -bottom-2 -left-2 w-4 h-4 bg-accent-orange-dark rounded-full"
+                    animate={{
+                      y: [0, 8, 0],
+                      scale: [1, 1.2, 1]
+                    }}
+                    transition={{
+                      duration: 3,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                      delay: 1
+                    }}
+                  />
+                </div>
+              </motion.div>
+            </div>
 
             {/* Know More Button - Floating Animation */}
             <motion.button

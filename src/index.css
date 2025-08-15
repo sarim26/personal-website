@@ -127,14 +127,14 @@
     will-change: transform;
   }
   
-  /* About Section Enhancements - FAST WHITE-ORANGE */
+  /* About Section Enhancements - SLOWER WHITE-ORANGE */
   .about-text-gradient {
     background: linear-gradient(45deg, #FF7A1A, #FFB347, #fb923c);
     background-size: 200% 200%;
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    animation: gradient-pulse 1.5s ease-in-out infinite; /* Much faster pulse */
+    animation: gradient-pulse 4s ease-in-out infinite; /* Slower pulse */
   }
   
   @keyframes gradient-pulse {
