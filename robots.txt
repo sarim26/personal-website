@@ -1,13 +1,14 @@
 User-agent: *
 Allow: /
 
-# Allow all crawlers access to all content
-Disallow: 
+# Force HTTPS
+Disallow: http://sarimshaikh.dev/
+Allow: https://sarimshaikh.dev/
 
-# Sitemap location
+# Sitemap
 Sitemap: https://sarimshaikh.dev/sitemap.xml
 
-# Crawl-delay (optional - helps with server load)
+# Crawl-delay
 Crawl-delay: 1
 
 # Allow access to CSS and JS files for proper rendering

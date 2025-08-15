@@ -2,6 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    
+    <!-- Security Headers -->
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    
     <!-- Favicon for Google Search Results -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
@@ -59,6 +63,8 @@
     
     <!-- Additional SEO -->
     <link rel="canonical" href="https://sarimshaikh.dev/" />
+    <!-- Force HTTPS for all resources -->
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; default-src 'self' https:; img-src 'self' https: data:; script-src 'self' https: 'unsafe-inline'; style-src 'self' https: 'unsafe-inline'; font-src 'self' https: data:;">
     <meta name="geo.region" content="Global" />
     <meta name="geo.country" content="Worldwide" />
     <meta name="geo.placename" content="Global" />
