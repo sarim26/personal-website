@@ -3,8 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     
-    <!-- Security Headers -->
-    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <!-- Security Headers - Force HTTPS -->
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; default-src 'self' https:; img-src 'self' https: data:; script-src 'self' https: 'unsafe-inline'; style-src 'self' https: 'unsafe-inline'; font-src 'self' https: data:;">
+    <meta http-equiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains; preload">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
     
     <!-- Favicon for Google Search Results -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -32,8 +36,8 @@
     
     <!-- Primary Meta Tags -->
     <meta name="title" content="Mohammed Sarim Shaikh | Global Web Developer | Full-stack Developer & AI Expert" />
-    <meta name="description" content="Transform your ideas into powerful digital solutions with Mohammed Sarim Shaikh – expert full-stack developer & AI specialist. React, Next.js, Python. Global projects delivered." />
-    <meta name="keywords" content="Mohammed Sarim Shaikh, Mohammed Sarim, Sarim Shaikh, Sarim, Mohammed Shaikh, web developer, website developer, full-stack developer, React developer, web development services, freelance web developer, AI developer, Next.js developer, Python developer, FastAPI developer, portfolio website developer, e-commerce developer, startup web developer, website design, web application developer, mobile app developer, UI UX developer, frontend developer, backend developer, MERN stack developer, full stack engineer, software developer, tech consultant, web development company, digital solutions, custom website development, responsive web design, modern web developer, professional web developer, experienced web developer, top web developer, best web developer, web development expert, technology solutions, web development freelancer, web developer for hire, quality web development, fast web development, SEO web developer, performance web developer, scalable web solutions, web development portfolio, Calley AI developer, Go Fresh developer, DCS Decorations developer, machine learning developer, cybersecurity expert, startup founder, tech entrepreneur, web development mentor, coding expert, software engineer portfolio, React specialist, Next.js expert, Python web developer, FastAPI specialist, database developer, API developer, cloud developer, AWS developer, Firebase developer, MongoDB developer, remote web developer, global web developer, international web developer, worldwide web developer, expert web developer, senior web developer, lead developer, technical architect, software architect, digital consultant, technology expert, innovative developer, creative developer, problem solver, solution architect" />
+    <meta name="description" content="Sarim Shaikh - Transform your ideas into powerful digital solutions with Mohammed Sarim Shaikh – expert full-stack developer & AI specialist. React, Next.js, Python. Global projects delivered." />
+    <meta name="keywords" content="Sarim Shaikh, Sarim, Mohammed Sarim Shaikh, Mohammed Sarim, Mohammed Shaikh, Sarim Shaikh web developer, Sarim developer, Sarim Shaikh portfolio, Sarim portfolio, web developer, website developer, full-stack developer, React developer, web development services, freelance web developer, AI developer, Next.js developer, Python developer, FastAPI developer, portfolio website developer, e-commerce developer, startup web developer, website design, web application developer, mobile app developer, UI UX developer, frontend developer, backend developer, MERN stack developer, full stack engineer, software developer, tech consultant, web development company, digital solutions, custom website development, responsive web design, modern web developer, professional web developer, experienced web developer, top web developer, best web developer, web development expert, technology solutions, web development freelancer, web developer for hire, quality web development, fast web development, SEO web developer, performance web developer, scalable web solutions, web development portfolio, Calley AI developer, Go Fresh developer, DCS Decorations developer, machine learning developer, cybersecurity expert, startup founder, tech entrepreneur, web development mentor, coding expert, software engineer portfolio, React specialist, Next.js expert, Python web developer, FastAPI specialist, database developer, API developer, cloud developer, AWS developer, Firebase developer, MongoDB developer, remote web developer, global web developer, international web developer, worldwide web developer, expert web developer, senior web developer, lead developer, technical architect, software architect, digital consultant, technology expert, innovative developer, creative developer, problem solver, solution architect" />
     <meta name="author" content="Sarim Shaikh" />
     <meta name="robots" content="index, follow" />
     <meta name="language" content="English" />
@@ -45,8 +49,8 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.sarimshaikh.dev/" />
-    <meta property="og:title" content="Mohammed Sarim Shaikh – Full Stack Developer & AI Solutions" />
-    <meta property="og:description" content="Transform your ideas into powerful digital solutions with Mohammed Sarim Shaikh – expert full-stack developer & AI specialist. React, Next.js, Python. Global projects delivered." />
+    <meta property="og:title" content="Sarim Shaikh | Mohammed Sarim Shaikh – Full Stack Developer & AI Solutions" />
+    <meta property="og:description" content="Sarim Shaikh - Transform your ideas into powerful digital solutions with Mohammed Sarim Shaikh – expert full-stack developer & AI specialist. React, Next.js, Python. Global projects delivered." />
     <meta property="og:image" content="https://www.sarimshaikh.dev/LogoForPortfoliio.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -59,15 +63,13 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://www.sarimshaikh.dev/" />
     <meta name="twitter:title" content="Mohammed Sarim Shaikh | Global Web Developer | AI Expert" />
-    <meta name="twitter:description" content="World-class web developer specializing in React, Next.js, Python, AI/ML. Available for web development projects globally. Portfolio: Calley AI, Go Fresh, DCS Decorations." />
+    <meta name="twitter:description" content="Sarim Shaikh - World-class web developer specializing in React, Next.js, Python, AI/ML. Available for web development projects globally. Portfolio: Calley AI, Go Fresh, DCS Decorations." />
     <meta name="twitter:image" content="https://www.sarimshaikh.dev/LogoForPortfoliio.png" />
     <meta name="twitter:image:alt" content="Mohammed Sarim Shaikh Global Web Developer Portfolio" />
     <meta name="twitter:creator" content="@sarimshaikh" />
     
     <!-- Additional SEO -->
     <link rel="canonical" href="https://www.sarimshaikh.dev/" />
-    <!-- Force HTTPS for all resources -->
-    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; default-src 'self' https:; img-src 'self' https: data:; script-src 'self' https: 'unsafe-inline'; style-src 'self' https: 'unsafe-inline'; font-src 'self' https: data:;">
     <meta name="geo.region" content="Global" />
     <meta name="geo.country" content="Worldwide" />
     <meta name="geo.placename" content="Global" />
@@ -97,16 +99,16 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
     <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
-    <title>Mohammed Sarim Shaikh – Full Stack Developer & AI Solutions | India</title>
+    <title>Mohammed Sarim Shaikh – Full Stack Developer & AI Solutions | Global Web Developer</title>
     
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Person",
-      "name": "Mohammed Sarim Shaikh",
+      "name": "Sarim Shaikh",
       "alternateName": [
-        "Sarim Shaikh",
+        "Mohammed Sarim Shaikh",
         "Mohammed Sarim",
         "Sarim",
         "Mohammed Shaikh"
@@ -230,10 +232,10 @@
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      "name": "Mohammed Sarim Shaikh - Web Developer Portfolio",
+      "name": "Sarim Shaikh - Web Developer Portfolio",
       "logo": "https://www.sarimshaikh.dev/LogoForPortfoliio.png",
       "alternateName": [
-        "Sarim Shaikh Portfolio",
+        "Mohammed Sarim Shaikh Portfolio",
         "Mohammed Sarim Portfolio",
         "Web Developer India Portfolio"
       ],
@@ -280,9 +282,9 @@
     {
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
-      "name": "Mohammed Sarim Shaikh - Web Development Services",
+      "name": "Sarim Shaikh - Web Development Services",
       "alternateName": [
-        "Sarim Shaikh Web Developer",
+        "Mohammed Sarim Shaikh Web Developer",
         "Mohammed Sarim Web Developer",
         "Web Developer India"
       ],
@@ -400,9 +402,9 @@
       ],
       "mainEntity": {
         "@type": "Person",
-        "name": "Mohammed Sarim Shaikh",
+        "name": "Sarim Shaikh",
         "alternateName": [
-          "Sarim Shaikh",
+          "Mohammed Sarim Shaikh",
           "Mohammed Sarim",
           "Sarim",
           "Mohammed Shaikh"
@@ -424,7 +426,7 @@
     {
       "@context": "https://schema.org",
       "@type": "Organization",
-      "name": "Mohammed Sarim Shaikh",
+      "name": "Sarim Shaikh",
       "url": "https://www.sarimshaikh.dev",
       "logo": "https://www.sarimshaikh.dev/LogoForPortfoliio.png",
       "image": "https://www.sarimshaikh.dev/LogoForPortfoliio.png",
