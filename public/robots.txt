@@ -1,10 +1,14 @@
 User-agent: *
 Allow: /
 
-# Force HTTPS
+# Force HTTPS - Block all HTTP versions
 Disallow: http://sarimshaikh.dev/
 Disallow: http://www.sarimshaikh.dev/
+Disallow: https://sarimshaikh.dev/
 Allow: https://www.sarimshaikh.dev/
+
+# Preferred domain
+Host: https://www.sarimshaikh.dev/
 
 # Sitemap
 Sitemap: https://www.sarimshaikh.dev/sitemap.xml
