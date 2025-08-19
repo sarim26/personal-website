@@ -11,10 +11,10 @@ const Hero = () => {
   const statsRef = useRef<HTMLDivElement>(null)
 
   useLayoutEffect(() => {
-    // RESTORED ORIGINAL ANIMATIONS with performance optimizations
+    // OPTIMIZED ANIMATIONS for better performance
     let ctx = gsap.context(() => {
-      // Use Serge Studios' exact easing curve
-      const tl = gsap.timeline({ defaults: { ease: 'cubic-bezier(0.16, 1, 0.3, 1)' } })
+      // Simplified timeline for better performance
+      const tl = gsap.timeline({ defaults: { ease: 'power2.out' } })
       
       // Enable hardware acceleration
       gsap.set(containerRef.current, { force3D: true })
@@ -24,28 +24,28 @@ const Hero = () => {
         { scaleY: 1 },
         { 
           scaleY: 0, 
-          duration: 0.8, 
+          duration: 0.6, 
           transformOrigin: 'top', 
-          ease: 'cubic-bezier(0.16, 1, 0.3, 1)', // Serge's signature easing
+          ease: 'power2.out',
           force3D: true 
         }
       )
       .fromTo(
         headingRef.current?.children || [],
-        { y: 60, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.6, stagger: 0.1, ease: 'power2.out' }, // Faster with less movement
-        '-=0.3'
+        { y: 40, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.5, stagger: 0.08, ease: 'power2.out' },
+        '-=0.2'
       )
       .fromTo(
         statsRef.current?.children || [],
-        { y: 30, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.5, stagger: 0.05, ease: 'power2.out' }, // Much faster
-        '-=0.3'
+        { y: 20, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.4, stagger: 0.04, ease: 'power2.out' },
+        '-=0.2'
       )
-      // Simplified gradient animation - much lighter
+      // Simplified gradient animation
       gsap.to('.stat-number', {
         backgroundPositionX: '200%',
-        duration: 4, // Even faster
+        duration: 3,
         ease: 'none',
         repeat: -1
       })
@@ -64,11 +64,14 @@ const Hero = () => {
         mixBlendMode: 'multiply'
       }}></div>
 
-      {/* Enhanced background with multiple layers */}
-      <div className="absolute inset-0 opacity-[0.15] pointer-events-none bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJhIiB4PSIwIiB5PSIwIj48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Ii43NSIgc3RpdGNoVGlsZXM9InN0aXRjaCIgdHlwZT0iZnJhY3RhbE5vaXNlIi8+PGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMCIvPjwvZmlsdGVyPjxwYXRoIGQ9Ik0wIDBoMzAwdjMwMEgweiIgZmlsdGVyPSJ1cmwoI2EpIiBvcGFjaXR5PSIuMDUiLz48L3N2Zz4=')]"></div>
-      
-      {/* Simplified accent overlay for performance */}
-      <div className="absolute top-0 right-0 w-1/4 h-1/2 bg-orange-gradient-soft opacity-20"></div>
+              {/* Simplified background for better performance */}
+      <div className="absolute inset-0" style={{
+        background: 'radial-gradient(circle at 85% 85%, rgba(255, 122, 26, 0.12) 0%, rgba(255, 179, 71, 0.06) 35%, transparent 85%)',
+        mixBlendMode: 'multiply'
+      }}></div>
+
+      {/* Simplified accent overlay */}
+      <div className="absolute top-0 right-0 w-1/4 h-1/2 bg-orange-gradient-soft opacity-15"></div>
       
       {/* Mask for reveal animation */}
       <div className="hero-mask absolute inset-0 bg-text z-50"></div>
@@ -105,61 +108,61 @@ const Hero = () => {
           </p>
         </div>
 
-        {/* Enhanced Stats Section */}
+        {/* OPTIMIZED Stats Section with better mobile visibility */}
         <div 
           ref={statsRef}
-          className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8"
+          className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6"
         >
           <div className="group">
-            <div className="bg-card-gradient rounded-xl p-6 shadow-soft border border-border-light hover:shadow-medium transition-all duration-300 hover:-translate-y-1">
-              <h3 className="stat-number text-3xl font-bold bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent mb-3 animate-gradient-x font-orbitron">Student</h3>
-              <p className="text-sm text-text-secondary font-space">Developer & Designer</p>
-              <div className="w-full h-1 bg-border-light rounded-full mt-3 overflow-hidden">
+            <div className="bg-card-gradient rounded-xl p-4 sm:p-6 shadow-soft border border-border-light hover:shadow-medium transition-all duration-300 hover:-translate-y-1">
+              <h3 className="stat-number text-2xl sm:text-3xl font-bold bg-gradient-to-r from-accent-orange-dark via-accent-orange-light to-accent-orange-dark bg-clip-text text-transparent mb-2 sm:mb-3 animate-gradient-x font-orbitron leading-tight">Student</h3>
+              <p className="text-xs sm:text-sm text-text-secondary font-space">Developer & Designer</p>
+              <div className="w-full h-1 bg-border-light rounded-full mt-2 sm:mt-3 overflow-hidden">
                 <div className="h-full bg-orange-gradient rounded-full w-3/4 group-hover:w-full transition-all duration-500 ease-out"></div>
               </div>
             </div>
           </div>
           <div className="group">
-            <div className="bg-card-gradient rounded-xl p-6 shadow-soft border border-border-light hover:shadow-medium transition-all duration-300 hover:-translate-y-1">
-              <h3 className="stat-number text-3xl font-bold bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent mb-3 animate-gradient-x font-orbitron">A.I.</h3>
-              <p className="text-sm text-text-secondary font-space">Startup Founder</p>
-              <div className="w-full h-1 bg-border-light rounded-full mt-3 overflow-hidden">
+            <div className="bg-card-gradient rounded-xl p-4 sm:p-6 shadow-soft border border-border-light hover:shadow-medium transition-all duration-300 hover:-translate-y-1">
+              <h3 className="stat-number text-2xl sm:text-3xl font-bold bg-gradient-to-r from-accent-orange-dark via-accent-orange-light to-accent-orange-dark bg-clip-text text-transparent mb-2 sm:mb-3 animate-gradient-x font-orbitron leading-tight">A.I.</h3>
+              <p className="text-xs sm:text-sm text-text-secondary font-space">Startup Founder</p>
+              <div className="w-full h-1 bg-border-light rounded-full mt-2 sm:mt-3 overflow-hidden">
                 <div className="h-full bg-orange-gradient rounded-full w-3/4 group-hover:w-full transition-all duration-500 ease-out"></div>
               </div>
             </div>
           </div>
           <div className="group">
-            <div className="bg-card-gradient rounded-xl p-6 shadow-soft border border-border-light hover:shadow-medium transition-all duration-300 hover:-translate-y-1">
-              <h3 className="stat-number text-3xl font-bold bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent mb-3 animate-gradient-x font-orbitron">50+</h3>
-              <p className="text-sm text-text-secondary font-space">Projects Shipped</p>
-              <div className="w-full h-1 bg-border-light rounded-full mt-3 overflow-hidden">
+            <div className="bg-card-gradient rounded-xl p-4 sm:p-6 shadow-soft border border-border-light hover:shadow-medium transition-all duration-300 hover:-translate-y-1">
+              <h3 className="stat-number text-2xl sm:text-3xl font-bold bg-gradient-to-r from-accent-orange-dark via-accent-orange-light to-accent-orange-dark bg-clip-text text-transparent mb-2 sm:mb-3 animate-gradient-x font-orbitron leading-tight">50+</h3>
+              <p className="text-xs sm:text-sm text-text-secondary font-space">Projects Shipped</p>
+              <div className="w-full h-1 bg-border-light rounded-full mt-2 sm:mt-3 overflow-hidden">
                 <div className="h-full bg-orange-gradient rounded-full w-3/4 group-hover:w-full transition-all duration-500 ease-out"></div>
               </div>
             </div>
           </div>
           <div className="group">
-            <div className="bg-card-gradient rounded-xl p-6 shadow-soft border border-border-light hover:shadow-medium transition-all duration-300 hover:-translate-y-1">
-              <h3 className="stat-number text-3xl font-bold bg-gradient-to-r from-accent-orange-dark to-accent-orange-light bg-clip-text text-transparent mb-3 animate-gradient-x font-orbitron">Global</h3>
-              <p className="text-sm text-text-secondary font-space">Client & User Reach</p>
-              <div className="w-full h-1 bg-border-light rounded-full mt-3 overflow-hidden">
+            <div className="bg-card-gradient rounded-xl p-4 sm:p-6 shadow-soft border border-border-light hover:shadow-medium transition-all duration-300 hover:-translate-y-1">
+              <h3 className="stat-number text-2xl sm:text-3xl font-bold bg-gradient-to-r from-accent-orange-dark via-accent-orange-light to-accent-orange-dark bg-clip-text text-transparent mb-2 sm:mb-3 animate-gradient-x font-orbitron leading-tight">Global</h3>
+              <p className="text-xs sm:text-sm text-text-secondary font-space">Client & User Reach</p>
+              <div className="w-full h-1 bg-border-light rounded-full mt-2 sm:mt-3 overflow-hidden">
                 <div className="h-full bg-orange-gradient rounded-full w-3/4 group-hover:w-full transition-all duration-500 ease-out"></div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Enhanced CTA section */}
-        <div className="mt-16 flex flex-col sm:flex-row gap-4 sm:gap-6">
+        {/* OPTIMIZED CTA section */}
+        <div className="mt-12 sm:mt-16 flex flex-col sm:flex-row gap-4 sm:gap-6">
           <button
             onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
-            className="group relative px-8 py-4 bg-orange-gradient text-white rounded-full font-space font-semibold text-lg shadow-orange hover:shadow-orange-soft transition-all duration-300 hover:scale-105 overflow-hidden"
+            className="group relative px-6 sm:px-8 py-3 sm:py-4 bg-orange-gradient text-white rounded-full font-space font-semibold text-base sm:text-lg shadow-orange hover:shadow-orange-soft transition-all duration-300 hover:scale-105 overflow-hidden"
           >
             <span className="relative z-10">View My Work</span>
             <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
           </button>
           <button
             onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-            className="group px-8 py-4 bg-transparent border-2 border-accent-orange-dark text-accent-orange-dark rounded-full font-space font-semibold text-lg hover:bg-orange-gradient hover:text-white hover:border-transparent transition-all duration-300"
+            className="group px-6 sm:px-8 py-3 sm:py-4 bg-transparent border-2 border-accent-orange-dark text-accent-orange-dark rounded-full font-space font-semibold text-base sm:text-lg hover:bg-orange-gradient hover:text-white hover:border-transparent transition-all duration-300"
           >
             Let's Connect
           </button>

@@ -1,8 +1,8 @@
 import { motion } from 'framer-motion'
-import mayalokImage from '../assets/mayalok.png'
-import goFreshImage from '../assets/GoFresh.png'
-import calleyImage from '../assets/calley.png'
-import calleyDashboardImage from '../assets/CalleyDashboard.png'
+import mayalokImage from '../assets/MayalokMacImg.png'
+import goFreshImage from '../assets/GofreshMacImg.png'
+import calleyImage from '../assets/CalleyMacImg.png'
+import calleyDashboardImage from '../assets/CalleyMacImg.png'
 
 const Projects = () => {
   // Clean, modern design without complex refs

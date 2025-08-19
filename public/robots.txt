@@ -21,6 +21,15 @@ Allow: *.jpeg
 Allow: *.gif
 Allow: *.svg
 Allow: *.webp
+Allow: *.ico
+
+# Explicitly allow logo and favicon files
+Allow: /LogoForPortfoliio.png
+Allow: /PortfolioLogo.png
+Allow: /favicon.ico
+Allow: /favicon-16x16.png
+Allow: /favicon-32x32.png
+Allow: /favicon.png
 
 # Block access to development files
 Disallow: *.json
@@ -29,3 +38,14 @@ Disallow: /src/
 Disallow: /.git/
 Disallow: /dist/
 Disallow: *.map
+
+# Allow Googlebot to access all images
+User-agent: Googlebot-Image
+Allow: /
+Allow: *.png
+Allow: *.jpg
+Allow: *.jpeg
+Allow: *.gif
+Allow: *.svg
+Allow: *.webp
+Allow: *.ico

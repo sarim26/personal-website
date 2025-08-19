@@ -16,18 +16,18 @@
     overflow-scrolling: touch;
   }
 
-  /* Serge Studios-style smooth animations */
+  /* Optimized smooth animations for better performance */
   .serge-smooth {
-    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.4s ease-out;
     will-change: transform, opacity;
   }
 
   .serge-hover {
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.3s ease-out;
   }
 
   .serge-hover:hover {
-    transform: translateY(-4px);
+    transform: translateY(-2px);
   }
 
   /* Enhanced Space Grotesk font rendering */
@@ -119,7 +119,7 @@
   #contact {
     width: 100%;
     @apply bg-bg;
-    background-image: linear-gradient(to bottom, theme('colors.accent.secondary'), theme('colors.bg'));
+    background-image: linear-gradient(to bottom, theme('colors.bg'), theme('colors.bg-secondary'));
   }
 
   .hero-mask {
@@ -127,14 +127,14 @@
     will-change: transform;
   }
   
-  /* About Section Enhancements - SLOWER WHITE-ORANGE */
+  /* Optimized About Section Enhancements */
   .about-text-gradient {
     background: linear-gradient(45deg, #FF7A1A, #FFB347, #fb923c);
     background-size: 200% 200%;
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    animation: gradient-pulse 4s ease-in-out infinite; /* Slower pulse */
+    animation: gradient-pulse 3s ease-in-out infinite; /* Faster pulse */
   }
   
   @keyframes gradient-pulse {
@@ -144,18 +144,18 @@
     }
     50% { 
       background-position: 100% 50%; 
-      filter: brightness(1.3) saturate(1.2); /* More vibrant orange */
+      filter: brightness(1.2) saturate(1.1); /* Less intense for performance */
     }
   }
   
-  /* FAST button transitions - no delay */
+  /* Optimized button transitions */
   .about-button {
-    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1); /* Much faster */
+    transition: all 0.2s ease-out; /* Faster and simpler */
   }
   
   .about-button:hover {
-    transform: translateY(-1px); /* Less movement for speed */
-    filter: drop-shadow(0 6px 12px rgba(255, 138, 76, 0.4)); /* Brighter orange shadow */
+    transform: translateY(-1px);
+    filter: drop-shadow(0 4px 8px rgba(255, 138, 76, 0.3)); /* Lighter shadow */
   }
 }
 

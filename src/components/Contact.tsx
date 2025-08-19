@@ -4,39 +4,39 @@ import { motion } from 'framer-motion'
 const Contact = () => {
   const [state, handleSubmit] = useForm("mvgqzqkw")
 
-  // Serge Studios-style animation variants
+  // Optimized animation variants for better performance
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: {
-        duration: 0.3,
-        staggerChildren: 0.1,
-        ease: [0.16, 1, 0.3, 1]
+        duration: 0.2,
+        staggerChildren: 0.05,
+        ease: 'easeOut'
       }
     }
   }
 
   const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
+    hidden: { y: 15, opacity: 0 },
     visible: {
       y: 0,
       opacity: 1,
       transition: {
-        duration: 0.8,
-        ease: [0.16, 1, 0.3, 1]
+        duration: 0.4,
+        ease: 'easeOut'
       }
     }
   }
 
   const cardVariants = {
-    hidden: { y: 30, opacity: 0 },
+    hidden: { y: 20, opacity: 0 },
     visible: {
       y: 0,
       opacity: 1,
       transition: {
-        duration: 0.8,
-        ease: [0.16, 1, 0.3, 1]
+        duration: 0.4,
+        ease: 'easeOut'
       }
     }
   }
@@ -46,13 +46,13 @@ const Contact = () => {
       className="min-h-screen w-full bg-gradient-to-br from-bg via-bg-secondary to-bg relative flex items-center justify-center py-12 sm:py-16 md:py-20"
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: false, amount: 0.2 }}
+      viewport={{ once: true, amount: 0.1 }}
       variants={containerVariants}
     >
-      {/* Simplified background decoration for performance */}
+      {/* Optimized background decoration for performance */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-0 left-0 w-48 h-48 bg-orange-gradient-soft rounded-full opacity-15"></div>
-        <div className="absolute bottom-0 right-0 w-64 h-64 bg-orange-gradient-soft rounded-full opacity-10"></div>
+        <div className="absolute top-0 left-0 w-32 h-32 sm:w-48 sm:h-48 bg-orange-gradient-soft rounded-full opacity-10"></div>
+        <div className="absolute bottom-0 right-0 w-40 h-40 sm:w-64 sm:h-64 bg-orange-gradient-soft rounded-full opacity-8"></div>
       </div>
       
       <div className="max-w-[90rem] mx-auto px-4 xs:px-6 sm:px-8 relative z-10">
