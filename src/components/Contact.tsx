@@ -195,7 +195,7 @@ const Contact = () => {
                     </div>
                   </a>
 
-                  <a href="tel:+917506060373" className="group flex items-center gap-4 p-4 rounded-xl bg-orange-gradient-soft hover:bg-orange-gradient-soft/70 transition-all duration-300">
+                  <a href="tel:+44755368195" className="group flex items-center gap-4 p-4 rounded-xl bg-orange-gradient-soft hover:bg-orange-gradient-soft/70 transition-all duration-300">
                     <div className="w-12 h-12 bg-orange-gradient rounded-xl flex items-center justify-center shadow-orange-soft group-hover:scale-110 transition-transform duration-300">
                       <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
@@ -203,7 +203,7 @@ const Contact = () => {
                     </div>
                     <div>
                       <p className="font-space font-semibold text-text">Phone</p>
-                      <p className="text-text-secondary text-sm">+91 750 606 0373</p>
+                      <p className="text-text-secondary text-sm">+44 755 3685 195</p>
                     </div>
                   </a>
                 </div>
@@ -257,7 +257,7 @@ const Contact = () => {
                 <h4 className="text-xl font-bold text-text mb-4 font-orbitron">Quick Chat</h4>
                 <p className="text-text-secondary mb-6 font-space">Need immediate assistance? Let's chat on WhatsApp.</p>
                 <motion.a
-                  href="https://wa.me/917506060373"
+                  href="https://wa.me/44755368195"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group inline-flex items-center justify-center w-full bg-[#25D366] text-white px-6 py-4 rounded-xl font-semibold transition-all hover:shadow-lg font-space overflow-hidden relative"
