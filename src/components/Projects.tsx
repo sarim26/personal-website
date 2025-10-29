@@ -30,7 +30,7 @@ const Projects = () => {
       title: "Calley AI",
       description: "Next-generation AI Cold-Calling platform revolutionizing business automation and customer engagement",
       image: calleyImage,
-      link: "https://calleyai.com",
+      link: "https://www.calleyai.com",
       tech: ["Python", "Typescript", "React", "Tailwind"],
       category: "Website for Automated Cold-Calling",
       year: "2024"
